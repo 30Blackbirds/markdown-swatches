@@ -8,23 +8,22 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
     },
     "./marked": {
-      "import": "./dist/marked.js",
-      "types": "./dist/marked.d.ts"
+      "types": "./dist/marked.d.ts",
+      "default": "./dist/marked.js"
     },
     "./client": {
-      "import": "./dist/client.js",
-      "types": "./dist/client.d.ts"
+      "types": "./dist/client.d.ts",
+      "default": "./dist/client.js"
     },
     "./style.css": "./dist/style.css"
   },
   "files": [
     "dist",
-    "README.md",
-    "LICENSE"
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "tsup",
@@ -69,20 +68,21 @@
     }
   },
   "devDependencies": {
-    "@commitlint/cli": "^20.4.2",
-    "@commitlint/config-conventional": "^20.4.2",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
     "@types/markdown-it": "^14.0.0",
-    "esbuild": "^0.27.7",
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
     "eslint": "^10.0.2",
     "husky": "^9.1.7",
-    "lint-staged": "^16.3.1",
+    "lint-staged": "^17.7.1",
     "markdown-it": "^14.0.0",
     "marked": "^18.4.4",
     "playwright": "^1.66.1",
     "prettier": "^3.8.1",
-    "tsup": "^8.0.0",
-    "typescript": "^5.3.0",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
     "typescript-eslint": "^8.56.1",
     "vitest": "^5.1.2"
   }
