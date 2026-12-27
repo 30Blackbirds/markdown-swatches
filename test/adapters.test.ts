@@ -108,3 +108,18 @@ describe('the adapters', () => {
     expect(second).toEqual(first)
   })
 })
+
+describe('marked on a long document', () => {
+  it('does not read the rest of the document again at every block', () => {
+    const source = 'A paragraph with `#3b82f6` in it.\n\n'.repeat(4000)
+    const time = (parser: Marked) => {
+      const start = performance.now()
+      parser.parse(source)
+      return performance.now() - start
+    }
+    const plain = new Marked()
+    time(plain)
+    // It was 60 times slower before; the margin is for a busy machine
+    expect(time(marked)).toBeLessThan(10 * Math.max(time(plain), 20))
+  })
+})

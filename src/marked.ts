@@ -26,22 +26,20 @@ export function colorPreviewExtension(): MarkedExtension {
         name: 'colorPalette',
         level: 'block',
         tokenizer(source): PaletteToken | undefined {
-          const lines = source.split('\n')
-          const variant = /^ {0,3}:/.test(lines[0]) ? paletteVariant(lines[0]) : null
+          // marked asks at every block, so look at the start before anything longer
+          const opening = /^ {0,3}(:::colors.*)(?:\n|$)/.exec(source)
+          const variant = opening && paletteVariant(opening[1])
           if (!variant) return undefined
 
           // A block without an end runs to the end of the document
-          const closing = lines.findIndex((line, index) => index > 0 && line.trim() === ':::')
-          const end = closing === -1 ? lines.length : closing
-          const raw = lines.slice(0, end + 1).join('\n')
+          const start = opening[0].length
+          const closing = /^[^\S\n]*:::[^\S\n]*(?:\n|$)/m.exec(source.slice(start))
+          const end = closing ? start + closing.index : source.length
           return {
             type: 'colorPalette',
-            raw: raw.length < source.length ? `${raw}\n` : raw,
+            raw: source.slice(0, end + (closing?.[0].length ?? 0)),
             variant,
-            content: lines
-              .slice(1, end)
-              .map((line) => line.trimStart())
-              .join('\n'),
+            content: source.slice(start, end).replace(/^[^\S\n]+/gm, ''),
           }
         },
         renderer(token) {
