@@ -18,7 +18,7 @@ Wrap color values in a `:::colors` block to render them as large clickable swatc
 #ef4444 #f97316 #eab308 #22c55e #3b82f6 #8b5cf6
 :::
 
-Put multiple colors on the same line or use separate lines to group them. Each color shows the value as a label below the swatch. Click any swatch to copy the value.
+Any color works, also `rgb(0, 89, 179)` and Tailwind classes such as `bg-blue-500`. Put multiple colors on the same line or use separate lines to group them. Each color shows the value as a label below the swatch. Click any swatch to copy the value.
 
 ```md
 :::colors

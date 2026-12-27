@@ -33,6 +33,11 @@ function swatch(color: string): string {
   return `style="--swatch: ${escaped}" data-color="${escaped}"`
 }
 
+/** The colors in a line of text. Spaces inside brackets, as in `rgb(0, 0, 0)`, do not end one. */
+function splitColors(content: string): string[] {
+  return content.match(/(?:\([^()\n]*(?:\([^()\n]*\)[^()\n]*)*\)|\S)+/g) ?? []
+}
+
 interface ParsedTable {
   headerCells: string[] | null
   dataRows: string[][]
@@ -139,7 +144,7 @@ function renderTokenTable(lines: string[]): string {
 
 /** Render :::colors-strip as a continuous horizontal color bar */
 function renderStrip(content: string): string {
-  const colors = content.split(/\s+/).filter(Boolean)
+  const colors = splitColors(content)
   if (colors.length === 0) return ''
 
   let html = `<div class="color-strip">`
@@ -253,14 +258,12 @@ function renderContrastTable(lines: string[]): string {
 
 /** Render simple palette — space-separated colors as large swatches */
 function renderSimplePalette(content: string): string {
-  const colors = content.split(/\s+/).filter(Boolean)
-
-  const swatches = colors
+  const swatches = splitColors(content)
     .map((c) => {
       const escaped = escapeHtml(c)
       return (
         `<div class="palette-item">` +
-        `<div class="palette-swatch" ${swatch(c)}></div>` +
+        `<div class="palette-swatch" ${swatch(extractTailwindColor(c) ?? c)}></div>` +
         `<span class="palette-label">${escaped}</span>` +
         `</div>`
       )
