@@ -17,6 +17,7 @@ npm run dev          # Watch mode — rebuilds on changes
 npm run build        # Production build
 npm run typecheck    # Type check
 npm test             # Tests
+npx playwright install chromium && npm run test:browser # Tests in a browser
 ```
 
 ## Docs

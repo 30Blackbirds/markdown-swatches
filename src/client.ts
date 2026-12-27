@@ -4,6 +4,10 @@ interface RGB {
   b: number
 }
 
+interface RGBA extends RGB {
+  a: number
+}
+
 interface HSL {
   h: number
   s: number
@@ -12,24 +16,45 @@ interface HSL {
 
 // ── Color parsing (uses the browser's CSS engine) ──────────────────
 
-function parseColorToRGB(color: string): RGB | null {
-  const el = document.createElement('div')
-  el.style.color = color
-  el.style.display = 'none'
-  document.body.appendChild(el)
-  const computed = getComputedStyle(el).color
-  document.body.removeChild(el)
+const NOT_A_COLOR = 'rgb(1, 2, 3)'
 
-  const match = computed.match(/rgba?\(\s*([\d.]+),?\s*([\d.]+),?\s*([\d.]+)/)
-  if (match) {
-    return {
-      r: Math.round(parseFloat(match[1])),
-      g: Math.round(parseFloat(match[2])),
-      b: Math.round(parseFloat(match[3])),
-    }
-  }
-  return null
+/** A color as the browser reads it, or `null` when it is not a color */
+function parseColor(color: string): RGBA | null {
+  // What is not a color, or an unknown variable, takes the color of the parent
+  const parent = document.createElement('div')
+  parent.style.color = NOT_A_COLOR
+  parent.style.display = 'none'
+  const el = parent.appendChild(document.createElement('div'))
+  el.style.color = color
+  document.body.appendChild(parent)
+  const computed = getComputedStyle(el).color
+  parent.remove()
+  if (computed === NOT_A_COLOR) return null
+
+  const match = computed.match(/^rgba?\(([\d.]+)[, ]+([\d.]+)[, ]+([\d.]+)(?:[, /]+([\d.]+))?\)$/)
+  if (!match) return paintColor(computed)
+  const [r, g, b] = match.slice(1, 4).map((part) => Math.round(parseFloat(part)))
+  return { r, g, b, a: match[4] === undefined ? 1 : parseFloat(match[4]) }
 }
+
+/** Formats such as oklch are not computed to rgb, so paint one pixel and read it */
+function paintColor(color: string): RGBA | null {
+  const context = document.createElement('canvas').getContext('2d')
+  if (!context) return null
+  context.fillStyle = color
+  context.fillRect(0, 0, 1, 1)
+  const [r, g, b, a] = context.getImageData(0, 0, 1, 1).data
+  return { r, g, b, a: a / 255 }
+}
+
+/** What a color looks like on top of another */
+function blend(color: RGBA, under: RGB): RGB {
+  const mix = (top: number, bottom: number) => top * color.a + bottom * (1 - color.a)
+  return { r: mix(color.r, under.r), g: mix(color.g, under.g), b: mix(color.b, under.b) }
+}
+
+const WHITE: RGB = { r: 255, g: 255, b: 255 }
+const BLACK: RGB = { r: 0, g: 0, b: 0 }
 
 // ── Color conversions ──────────────────────────────────────────────
 
@@ -130,16 +155,19 @@ function initContrastCells(): void {
   for (const cell of cells) {
     const fg = cell.dataset.fg
     const bg = cell.dataset.bg
+    // Also when there is no ratio, or the observer would come back to the cell forever
+    cell.setAttribute('data-initialized', '')
     if (!fg || !bg) continue
 
-    const fgRgb = parseColorToRGB(fg)
-    const bgRgb = parseColorToRGB(bg)
-    if (!fgRgb || !bgRgb) continue
+    const text = parseColor(fg)
+    const background = parseColor(bg)
+    if (!text || !background) continue
 
-    const ratio = contrastRatio(fgRgb, bgRgb)
+    // A background that lets light through is taken to lie on white
+    const under = blend(background, WHITE)
+    const ratio = contrastRatio(blend(text, under), under)
     cell.innerHTML =
       `<span class="cpt-contrast-ratio">${ratio.toFixed(2)}:1</span> ` + wcagBadge(ratio)
-    cell.setAttribute('data-initialized', '')
   }
 }
 
@@ -151,28 +179,9 @@ function initCssVarSwatches(): void {
     const varName = el.dataset.var
     if (!varName) continue
 
-    // Resolve CSS variable value
-    const probe = document.createElement('div')
-    probe.style.display = 'none'
-    probe.style.color = `var(${varName})`
-    document.body.appendChild(probe)
-    const computed = getComputedStyle(probe).color
-    document.body.removeChild(probe)
-
     el.setAttribute('data-var-resolved', '')
 
-    // Check if it resolved to a real color (not default black from unset var)
-    // We test by also checking an invalid var — if both produce the same result, var is unset
-    const probe2 = document.createElement('div')
-    probe2.style.display = 'none'
-    probe2.style.color = 'var(--cpt-nonexistent-test-var)'
-    document.body.appendChild(probe2)
-    const fallback = getComputedStyle(probe2).color
-    document.body.removeChild(probe2)
-
-    if (computed === fallback) continue // variable not defined
-
-    const rgb = parseColorToRGB(computed)
+    const rgb = parseColor(`var(${varName})`)
     if (!rgb) continue
 
     const hex = rgbToHex(rgb)
@@ -182,6 +191,32 @@ function initCssVarSwatches(): void {
     swatch.dataset.color = hex
     el.insertBefore(swatch, el.firstChild)
   }
+}
+
+// ── Copying ────────────────────────────────────────────────────────
+
+/** Copy text, and mark the element when it worked */
+async function copy(text: string, element: Element): Promise<void> {
+  try {
+    await navigator.clipboard.writeText(text)
+  } catch {
+    // No clipboard on plain http, or no permission
+    if (!copyWithSelection(text)) return
+  }
+  element.classList.add('copied')
+  setTimeout(() => element.classList.remove('copied'), 1200)
+}
+
+function copyWithSelection(text: string): boolean {
+  const field = document.createElement('textarea')
+  field.value = text
+  field.style.position = 'fixed'
+  field.style.opacity = '0'
+  document.body.appendChild(field)
+  field.select()
+  const copied = document.execCommand('copy')
+  field.remove()
+  return copied
 }
 
 // ── Setup ──────────────────────────────────────────────────────────
@@ -213,13 +248,13 @@ export function setupColorPreview(): void {
     const raw = (swatch as HTMLElement).dataset.color
     if (!raw) return
 
-    const rgb = parseColorToRGB(raw)
+    const rgb = parseColor(raw)
     if (!rgb) return
 
     const hex = rgbToHex(rgb)
     const hsl = rgbToHsl(rgb)
-    const vsWhite = contrastRatio(rgb, { r: 255, g: 255, b: 255 })
-    const vsBlack = contrastRatio(rgb, { r: 0, g: 0, b: 0 })
+    const vsWhite = contrastRatio(blend(rgb, WHITE), WHITE)
+    const vsBlack = contrastRatio(blend(rgb, BLACK), BLACK)
 
     tooltip.innerHTML =
       `<div class="cpt-preview"></div>` +
@@ -276,10 +311,7 @@ export function setupColorPreview(): void {
     if (copyCell && !target.closest('[data-color]')) {
       const value = (copyCell as HTMLElement).dataset.copy
       if (value) {
-        navigator.clipboard.writeText(value).then(() => {
-          copyCell.classList.add('copied')
-          setTimeout(() => copyCell.classList.remove('copied'), 1200)
-        })
+        void copy(value, copyCell)
       }
       return
     }
@@ -309,21 +341,18 @@ export function setupColorPreview(): void {
     const code = swatch.closest('code.color-preview')
     const copyValue = code ? (code.textContent?.replace(/^\s+/, '') ?? raw) : raw
 
-    navigator.clipboard.writeText(copyValue).then(() => {
-      swatch.classList.add('copied')
-      setTimeout(() => swatch.classList.remove('copied'), 1200)
-    })
+    void copy(copyValue, swatch)
   })
 
   // Initialize runtime features
   initContrastCells()
   initCssVarSwatches()
 
-  // MutationObserver for SPA navigation — re-init on DOM changes
-  const docEl = document.querySelector('.vp-doc') ?? document.body
+  // MutationObserver for SPA navigation — re-init on DOM changes. It watches the body,
+  // since VitePress replaces the page element when it changes layout.
   const observer = new MutationObserver(() => {
     initContrastCells()
     initCssVarSwatches()
   })
-  observer.observe(docEl, { childList: true, subtree: true })
+  observer.observe(document.body, { childList: true, subtree: true })
 }

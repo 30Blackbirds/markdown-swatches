@@ -43,6 +43,7 @@ npm run build        # Build with tsup (ESM + DTS + CSS copy)
 npm run dev          # Watch mode
 npm run typecheck    # tsc --noEmit
 npm test             # Vitest
+npm run test:browser # client.ts in Chromium; BROWSERS=chromium,firefox,webkit for more
 npm run lint         # ESLint on src/ and test/
 npm run format       # Prettier on src/, test/ and root config files
 ```

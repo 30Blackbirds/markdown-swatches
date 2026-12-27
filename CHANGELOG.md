@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.5.1] - 2026-12-27
+
+### Fixed
+
+- The marked extension no longer slows down long documents
+- Contrast ratios: a value that is not a color gets no ratio, colors with transparency are counted as they look, and formats such as `oklch()` get one too
+- Contrast ratios and `var()` swatches also show up after going to a page with another layout
+- The contrast column is in line with the rest of the table
+- Click to copy works on plain http and without permission to the clipboard, where the browser allows it
+
 ## [0.5.0] - 2026-12-27
 
 ### Added

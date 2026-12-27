@@ -303,9 +303,12 @@
 }
 
 .color-contrast-cell {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  white-space: nowrap;
+}
+
+.color-contrast-cell .cpt-wcag {
+  margin-left: 6px;
+  vertical-align: 1px;
 }
 
 .cpt-contrast-ratio {
