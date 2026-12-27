@@ -20,6 +20,7 @@ export default defineConfig({
         text: 'Introduction',
         items: [
           { text: 'Getting Started', link: '/getting-started' },
+          { text: 'marked', link: '/marked' },
         ],
       },
       {
@@ -50,7 +51,7 @@ export default defineConfig({
       },
     ],
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/KlangHaus/vitepress-plugin-color-preview' },
+      { icon: 'github', link: 'https://github.com/30Blackbirds/vitepress-plugin-color-preview' },
     ],
   },
   markdown: {

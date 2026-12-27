@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `vitepress-plugin-color-preview/marked`: the same inline swatches and `:::colors` blocks for apps that render markdown with marked 15 or later
+- Tests, run in CI and before publishing
+
+### Changed
+
+- The HTML for swatches and palettes is made in one place that both adapters use. The output in VitePress is the same as before
+- `markdown-it` and `marked` are optional peer dependencies
+- Links point to the 30Blackbirds organization
+
+### Fixed
+
+- A palette value that contains `;` is shown as text, without a swatch
+- The tooltip sets its preview color through the style API
+
 ## [0.3.2] - 2026-03-01
 
 ### Added

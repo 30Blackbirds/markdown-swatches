@@ -64,6 +64,18 @@ If you only want static swatches without interactivity, skip `setupColorPreview(
 
 ---
 
+## Use with marked
+
+Apps that render markdown with marked 15 or later get the same inline swatches and `:::colors` blocks:
+
+```ts
+import { Marked } from 'marked'
+import { colorPreviewExtension } from 'vitepress-plugin-color-preview/marked'
+import 'vitepress-plugin-color-preview/style.css'
+
+const marked = new Marked(colorPreviewExtension())
+```
+
 ## Feature: Inline Color Swatches
 
 Write any CSS color value in backticks and it renders with a small color circle.
