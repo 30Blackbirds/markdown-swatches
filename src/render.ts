@@ -91,10 +91,9 @@ function isColorCell(value: string): boolean {
 function renderColorCell(raw: string): string {
   const escaped = escapeHtml(raw)
   const resolvedColor = extractTailwindColor(raw) ?? raw
-  const escapedResolved = escapeHtml(resolvedColor)
   return (
     `<td><div class="color-token-color">` +
-    `<span class="color-token-swatch" ${swatch(escapedResolved)}></span>` +
+    `<span class="color-token-swatch" ${swatch(resolvedColor)}></span>` +
     `<code>${escaped}</code>` +
     `</div></td>`
   )
@@ -147,10 +146,9 @@ function renderStrip(content: string): string {
   for (const c of colors) {
     const escaped = escapeHtml(c)
     const resolved = extractTailwindColor(c) ?? c
-    const escapedResolved = escapeHtml(resolved)
     html +=
       `<div class="strip-segment">` +
-      `<div class="strip-color" ${swatch(escapedResolved)}></div>` +
+      `<div class="strip-color" ${swatch(resolved)}></div>` +
       `<span class="strip-label">${escaped}</span>` +
       `</div>`
   }
@@ -232,8 +230,8 @@ function renderContrastTable(lines: string[]): string {
 
     // Pair cell — two swatches side by side
     html += `<td><div class="color-contrast-pair">`
-    html += `<span class="color-token-swatch" ${swatch(fgEsc)}></span>`
-    html += `<span class="color-token-swatch" ${swatch(bgEsc)}></span>`
+    html += `<span class="color-token-swatch" ${swatch(fgResolved)}></span>`
+    html += `<span class="color-token-swatch" ${swatch(bgResolved)}></span>`
     html += `<code>${escapeHtml(fg)} / ${escapeHtml(bg)}</code>`
     html += `</div></td>`
 
@@ -262,7 +260,7 @@ function renderSimplePalette(content: string): string {
       const escaped = escapeHtml(c)
       return (
         `<div class="palette-item">` +
-        `<div class="palette-swatch" ${swatch(escaped)}></div>` +
+        `<div class="palette-swatch" ${swatch(c)}></div>` +
         `<span class="palette-label">${escaped}</span>` +
         `</div>`
       )

@@ -76,6 +76,7 @@ describe.each(adapters)('%s', (_name, render) => {
   it('escapes what is written in a block', () => {
     const html = render(':::colors\n"><img/src=x>\n:::')
     expect(html).not.toContain('<img')
+    expect(html).toContain('data-color="&quot;&gt;&lt;img/src=x&gt;"')
   })
 
   it('keeps a value from adding declarations of its own', () => {
