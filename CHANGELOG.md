@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.5.0] - 2026-12-27
 
 ### Added
 
@@ -22,6 +22,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - A palette value that contains `;` is shown as text, without a swatch
 - The tooltip sets its preview color through the style API
+
+## [0.4.1] - 2026-03-03
+
+### Fixed
+
+- The npm package includes the README
+
+## [0.4.0] - 2026-03-03
+
+### Added
+
+- `:::colors-strip`: a continuous color bar
+- `:::colors-compare`: token variants side by side
+- `:::colors-contrast`: WCAG contrast ratios for pairs of colors
+- Click a table cell to copy its text
+- Swatches for `var(--*)` references in code blocks
 
 ## [0.3.2] - 2026-03-01
 
