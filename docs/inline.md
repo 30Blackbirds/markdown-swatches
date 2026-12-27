@@ -28,6 +28,7 @@ This feature requires `colorPreviewPlugin` in your VitePress config. See [Gettin
 - `rgb(59, 130, 246)`
 - `rgba(239, 68, 68, 0.5)`
 - Modern syntax: `rgb(255 100 0 / 50%)`
+- Percentages: `rgb(100%, 40%, 0%)`
 
 ## HSL / HSLA
 
@@ -35,6 +36,7 @@ This feature requires `colorPreviewPlugin` in your VitePress config. See [Gettin
 - `hsl(217, 91%, 60%)`
 - `hsla(0, 84%, 60%, 0.5)`
 - Modern syntax: `hsl(142 71% 45% / 80%)`
+- Decimals and angle units: `hsl(142.5deg 71.2% 45.1%)`
 
 ## Named Colors
 
@@ -45,4 +47,4 @@ This feature requires `colorPreviewPlugin` in your VitePress config. See [Gettin
 
 These should NOT get swatches:
 
-`not-a-color` `hello` `123` `#xyz` `rgb(wrong)`
+`not-a-color` `hello` `123` `#xyz` `#add-btn` `rgb(wrong)`

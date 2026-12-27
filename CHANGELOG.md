@@ -5,7 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.5.2] - 2026-12-28
+
+### Fixed
+
+- Names such as `#add-btn` and `#fade-in`, entities such as `&#1234;` and private methods such as `this.#add()` get no swatch in code blocks
+- `rgb()`, `hsl()`, `oklch()` and `oklab()` are found with decimals, percentages, angle units and `none`
+- Colors with spaces, such as `rgb(0, 89, 179)`, and Tailwind classes work in `:::colors`, and colors with spaces in `:::colors-strip`
 
 ### Changed
 

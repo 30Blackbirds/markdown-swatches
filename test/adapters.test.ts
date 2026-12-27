@@ -43,6 +43,23 @@ describe.each(adapters)('%s', (_name, render) => {
     expect(html).toContain('data-color="#3b82f6"')
   })
 
+  it.each(['colors', 'colors-strip'])('keeps a color with spaces in one piece in %s', (variant) => {
+    const html = render(
+      `:::${variant}\nrgb(0, 89, 179) hsl(142 71% 45%) var(--a, rgb(0, 0, 0))\n:::`,
+    )
+    expect([...html.matchAll(/data-color="([^"]+)"/g)].map(([, color]) => color)).toEqual([
+      'rgb(0, 89, 179)',
+      'hsl(142 71% 45%)',
+      'var(--a, rgb(0, 0, 0))',
+    ])
+  })
+
+  it('shows Tailwind classes in a palette', () => {
+    const html = render(':::colors\nbg-blue-500\n:::')
+    expect(html).toContain('data-color="#3b82f6"')
+    expect(html).toContain('bg-blue-500</span>')
+  })
+
   it('shows a token table with its own headings', () => {
     const html = render(':::colors\n| Color | Token |\n| --- | --- |\n| #0059b3 | primary |\n:::')
     expect(html).toContain('<th>Token</th>')

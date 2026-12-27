@@ -1,17 +1,20 @@
-/** Regex patterns for matching CSS color values */
+/** The parts of a CSS color, as sources for a regular expression */
 
-const HEX8 = /#[0-9a-fA-F]{8}\b/
-const HEX6 = /#[0-9a-fA-F]{6}\b/
-const HEX4 = /#[0-9a-fA-F]{4}\b/
-const HEX3 = /#[0-9a-fA-F]{3}\b/
-const RGBA = /rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*[\d.]+\s*\)/
-const RGB_MODERN = /rgb\(\s*\d{1,3}\s+\d{1,3}\s+\d{1,3}\s*(?:\/\s*[\d.]+%?\s*)?\)/
-const RGB = /rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)/
-const HSLA = /hsla\(\s*\d{1,3}\s*,\s*\d{1,3}%\s*,\s*\d{1,3}%\s*,\s*[\d.]+\s*\)/
-const HSL_MODERN = /hsl\(\s*\d{1,3}\s+\d{1,3}%\s+\d{1,3}%\s*(?:\/\s*[\d.]+%?\s*)?\)/
-const HSL = /hsl\(\s*\d{1,3}\s*,\s*\d{1,3}%\s*,\s*\d{1,3}%\s*\)/
-const OKLCH = /oklch\(\s*[\d.]+%?\s+[\d.]+\s+[\d.]+\s*(?:\/\s*[\d.]+%?\s*)?\)/
-const OKLAB = /oklab\(\s*[\d.]+%?\s+[\d.-]+\s+[\d.-]+\s*(?:\/\s*[\d.]+%?\s*)?\)/
+const NUMBER = String.raw`[+-]?(?:\d+(?:\.\d+)?|\.\d+)`
+const PERCENT = `${NUMBER}%`
+const VALUE = `(?:${NUMBER}%?|none)`
+const HUE = `(?:${NUMBER}(?:deg|grad|rad|turn)?|none)`
+
+/** `name(a, b, c)`, with an optional `, alpha` */
+const withCommas = (name: string, ...parts: string[]) =>
+  String.raw`\b${name}\(\s*${parts.join(String.raw`\s*,\s*`)}\s*(?:,\s*${NUMBER}%?\s*)?\)`
+
+/** `name(a b c)`, with an optional `/ alpha` */
+const withSpaces = (name: string, ...parts: string[]) =>
+  String.raw`\b${name}\(\s*${parts.join(String.raw`\s+`)}\s*(?:\/\s*${VALUE}\s*)?\)`
+
+/** 8, 6, 4 or 3 digits, and not the start of a name such as `#add-btn` */
+const HEX = String.raw`#(?:[\da-f]{8}|[\da-f]{6}|[\da-f]{3,4})(?![\w-])`
 
 const NAMED_COLORS = new Set([
   'aliceblue',
@@ -164,27 +167,29 @@ const NAMED_COLORS = new Set([
   'yellowgreen',
 ])
 
-/**
- * Combined regex that matches CSS color values within a larger string.
- * Order matters — longer hex patterns must come before shorter ones.
- */
+/** Matches CSS color values within a larger string */
 const COLOR_PATTERN = new RegExp(
   [
-    HEX8.source,
-    HEX6.source,
-    HEX4.source,
-    HEX3.source,
-    RGBA.source,
-    RGB_MODERN.source,
-    RGB.source,
-    HSLA.source,
-    HSL_MODERN.source,
-    HSL.source,
-    OKLCH.source,
-    OKLAB.source,
+    HEX,
+    withCommas('rgba?', NUMBER, NUMBER, NUMBER),
+    withCommas('rgba?', PERCENT, PERCENT, PERCENT),
+    withSpaces('rgba?', VALUE, VALUE, VALUE),
+    withCommas('hsla?', HUE, PERCENT, PERCENT),
+    withSpaces('hsla?', HUE, VALUE, VALUE),
+    withSpaces('oklch', VALUE, VALUE, HUE),
+    withSpaces('oklab', VALUE, VALUE, VALUE),
   ].join('|'),
   'gi',
 )
+
+/**
+ * What stands in front of something that only looks like a color: `&#1234;`,
+ * `this.#add` and `my-rgb(0 0 0)`. Checked here, as older Safari cannot look behind.
+ */
+function isPartOfOther(text: string, { index, 0: value }: RegExpExecArray): boolean {
+  const before = text.charAt(index - 1)
+  return value.startsWith('#') ? before === '&' || before === '.' : before === '-'
+}
 
 /**
  * Check if an entire string is exactly a named CSS color.
@@ -231,6 +236,7 @@ export function findColorsInText(text: string): ColorMatch[] {
 
   let match: RegExpExecArray | null
   while ((match = COLOR_PATTERN.exec(text)) !== null) {
+    if (isPartOfOther(text, match)) continue
     results.push({
       value: match[0],
       index: match.index,
