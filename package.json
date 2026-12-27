@@ -1,7 +1,7 @@
 {
   "name": "vitepress-plugin-color-preview",
   "version": "0.4.1",
-  "description": "VitePress plugin that renders color swatches next to color codes in inline code blocks",
+  "description": "Color swatches next to color codes in markdown, for VitePress, markdown-it and marked",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -10,6 +10,10 @@
     ".": {
       "import": "./dist/index.js",
       "types": "./dist/index.d.ts"
+    },
+    "./marked": {
+      "import": "./dist/marked.js",
+      "types": "./dist/marked.d.ts"
     },
     "./client": {
       "import": "./dist/client.js",
@@ -26,15 +30,17 @@
     "build": "tsup",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src/",
-    "lint:fix": "eslint src/ --fix",
-    "format": "prettier --write 'src/**/*.ts' '*.{json,md,css}'",
-    "format:check": "prettier --check 'src/**/*.ts' '*.{json,md,css}'",
+    "test": "vitest run",
+    "lint": "eslint src/ test/",
+    "lint:fix": "eslint src/ test/ --fix",
+    "format": "prettier --write '{src,test}/**/*.ts' '*.{json,md,css}'",
+    "format:check": "prettier --check '{src,test}/**/*.ts' '*.{json,md,css}'",
     "prepare": "husky"
   },
   "keywords": [
     "vitepress",
     "markdown-it",
+    "marked",
     "color",
     "preview",
     "swatch",
@@ -43,14 +49,23 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/KlangHaus/vitepress-plugin-color-preview.git"
+    "url": "https://github.com/30Blackbirds/vitepress-plugin-color-preview.git"
   },
   "bugs": {
-    "url": "https://github.com/KlangHaus/vitepress-plugin-color-preview/issues"
+    "url": "https://github.com/30Blackbirds/vitepress-plugin-color-preview/issues"
   },
-  "homepage": "https://klanghaus.github.io/vitepress-plugin-color-preview/",
+  "homepage": "https://30blackbirds.github.io/vitepress-plugin-color-preview/",
   "peerDependencies": {
-    "markdown-it": ">=13.0.0"
+    "markdown-it": ">=13.0.0",
+    "marked": ">=15.0.0"
+  },
+  "peerDependenciesMeta": {
+    "markdown-it": {
+      "optional": true
+    },
+    "marked": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@commitlint/cli": "^20.4.2",
@@ -61,9 +76,11 @@
     "husky": "^9.1.7",
     "lint-staged": "^16.3.1",
     "markdown-it": "^14.0.0",
+    "marked": "^18.4.4",
     "prettier": "^3.8.1",
     "tsup": "^8.0.0",
     "typescript": "^5.3.0",
-    "typescript-eslint": "^8.56.1"
+    "typescript-eslint": "^8.56.1",
+    "vitest": "^5.1.2"
   }
 }

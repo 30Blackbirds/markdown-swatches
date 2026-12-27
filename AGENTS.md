@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-VitePress plugin that renders color swatches next to CSS color values and Tailwind classes in markdown. Published on npm as `vitepress-plugin-color-preview`.
+Plugin that renders color swatches next to CSS color values and Tailwind classes in markdown, for VitePress (markdown-it) and marked. Published on npm as `vitepress-plugin-color-preview`.
 
 ## Architecture
 
@@ -10,22 +10,26 @@ VitePress plugin that renders color swatches next to CSS color values and Tailwi
 src/
 ├── colors.ts        # Color detection regex patterns, extractColor, findColorsInText
 ├── tailwind.ts      # Tailwind v3 default palette + extractTailwindColor
-├── plugin.ts        # markdown-it plugin (inline code swatches + :::colors palettes)
+├── render.ts        # HTML for swatches and :::colors blocks, free of any markdown parser
+├── plugin.ts        # markdown-it adapter
+├── marked.ts        # marked adapter
 ├── transformer.ts   # Shiki transformer (fenced code block swatches)
 ├── client.ts        # Browser-side: hover tooltips, WCAG contrast, format conversion, click-to-copy
 ├── style.css        # All styles including dark mode support
 └── index.ts         # Public API exports (server-side only)
 ```
 
-Two entry points are built by tsup:
+Three entry points are built by tsup:
 
 - `dist/index.js` — server-side (markdown-it plugin + Shiki transformer + utilities)
+- `dist/marked.js` — marked extension
 - `dist/client.js` — browser-side (setupColorPreview interactive features)
 - `dist/style.css` — copied from src during build
 
 ## Key Concepts
 
-- **Inline code**: `plugin.ts` overrides `md.renderer.rules.code_inline` to inject `<span class="color-swatch">` before color text
+- **Shared core**: new output goes in `render.ts`, never in an adapter. `test/adapters.test.ts` checks that both adapters give the same HTML
+- **Inline code**: the adapters pass inline code to `renderInlineColor`, which puts `<span class="color-swatch">` before color text
 - **Fenced code blocks**: `transformer.ts` uses Shiki's `span` hook to inject swatches into tokenized code
 - **Palette container**: `plugin.ts` registers a block rule for `:::colors ... :::` syntax
 - **Tailwind detection**: Matches utility class patterns like `bg-blue-500` and resolves to hex via the palette map
@@ -38,8 +42,9 @@ Two entry points are built by tsup:
 npm run build        # Build with tsup (ESM + DTS + CSS copy)
 npm run dev          # Watch mode
 npm run typecheck    # tsc --noEmit
-npm run lint         # ESLint on src/
-npm run format       # Prettier on src/ and root config files
+npm test             # Vitest
+npm run lint         # ESLint on src/ and test/
+npm run format       # Prettier on src/, test/ and root config files
 ```
 
 ## Docs

@@ -86,6 +86,20 @@ extractTailwindColor('p-4') // null
 extractTailwindColor('bg-custom-500') // null
 ```
 
+## marked
+
+Imported from `vitepress-plugin-color-preview/marked`.
+
+### `colorPreviewExtension()`
+
+A [marked](https://marked.js.org) extension with the same inline swatches and `:::colors` blocks as `colorPreviewPlugin`. See [marked](/marked).
+
+```ts
+import { colorPreviewExtension } from 'vitepress-plugin-color-preview/marked'
+
+marked.use(colorPreviewExtension())
+```
+
 ## Client-side exports
 
 Imported from `vitepress-plugin-color-preview/client`.

@@ -2,12 +2,12 @@
 
 [![npm version](https://img.shields.io/npm/v/vitepress-plugin-color-preview)](https://www.npmjs.com/package/vitepress-plugin-color-preview)
 [![npm downloads](https://img.shields.io/npm/dm/vitepress-plugin-color-preview)](https://www.npmjs.com/package/vitepress-plugin-color-preview)
-[![CI](https://github.com/KlangHaus/vitepress-plugin-color-preview/actions/workflows/ci.yml/badge.svg)](https://github.com/KlangHaus/vitepress-plugin-color-preview/actions/workflows/ci.yml)
+[![CI](https://github.com/30Blackbirds/vitepress-plugin-color-preview/actions/workflows/ci.yml/badge.svg)](https://github.com/30Blackbirds/vitepress-plugin-color-preview/actions/workflows/ci.yml)
 [![license](https://img.shields.io/npm/l/vitepress-plugin-color-preview)](LICENSE)
 
-Automatic color swatches for your VitePress documentation. Detects CSS color values and Tailwind classes in your markdown and renders inline previews.
+Automatic color swatches for your VitePress documentation. Detects CSS color values and Tailwind classes in your markdown and renders inline previews. Also works [outside VitePress, with marked](#use-with-marked).
 
-[Live Demo](https://klanghaus.github.io/vitepress-plugin-color-preview/) | [npm](https://www.npmjs.com/package/vitepress-plugin-color-preview) | [GitHub](https://github.com/KlangHaus/vitepress-plugin-color-preview)
+[Live Demo](https://30blackbirds.github.io/vitepress-plugin-color-preview/) | [npm](https://www.npmjs.com/package/vitepress-plugin-color-preview) | [GitHub](https://github.com/30Blackbirds/vitepress-plugin-color-preview)
 
 ![Inline swatches and color palettes](images/front.png)
 
@@ -87,6 +87,20 @@ export default {
 ![Hover tooltip with format conversion and WCAG contrast](images/tooltip.png)
 
 The client setup enables interactive features: hover tooltips, click-to-copy, WCAG contrast cells, and CSS variable resolution. The CSS import is required for swatch styling. If you only want static swatches without interactivity, you can skip `setupColorPreview()` and just import the CSS.
+
+## Use with marked
+
+Apps that render markdown with [marked](https://marked.js.org) 15 or later get the same inline swatches and `:::colors` blocks:
+
+```ts
+import { Marked } from 'marked'
+import { colorPreviewExtension } from 'vitepress-plugin-color-preview/marked'
+import 'vitepress-plugin-color-preview/style.css'
+
+const marked = new Marked(colorPreviewExtension())
+```
+
+`setupColorPreview()` works here too. See [the marked page](https://30blackbirds.github.io/vitepress-plugin-color-preview/marked) for code blocks, HTML cleaning and theming.
 
 ## Usage
 

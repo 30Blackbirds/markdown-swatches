@@ -222,7 +222,7 @@ export function setupColorPreview(): void {
     const vsBlack = contrastRatio(rgb, { r: 0, g: 0, b: 0 })
 
     tooltip.innerHTML =
-      `<div class="cpt-preview" style="--swatch: ${raw}"></div>` +
+      `<div class="cpt-preview"></div>` +
       `<div class="cpt-formats">` +
       `<code>${hex}</code>` +
       `<code>${formatRgb(rgb)}</code>` +
@@ -232,6 +232,7 @@ export function setupColorPreview(): void {
       `<span>vs white ${vsWhite.toFixed(1)}:1 ${wcagBadge(vsWhite)}</span>` +
       `<span>vs black ${vsBlack.toFixed(1)}:1 ${wcagBadge(vsBlack)}</span>` +
       `</div>`
+    tooltip.querySelector<HTMLElement>('.cpt-preview')?.style.setProperty('--swatch', raw)
 
     tooltip.classList.add('visible')
     requestAnimationFrame(() => positionTooltip(tooltip, swatch))
