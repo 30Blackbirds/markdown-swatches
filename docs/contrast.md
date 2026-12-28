@@ -4,7 +4,7 @@ Check WCAG contrast ratios between foreground and background colors using `:::co
 
 ## Usage
 
-The first two columns are foreground and background colors. A contrast ratio and WCAG compliance badge are computed automatically at runtime.
+The first two columns are foreground and background colors. A contrast ratio and WCAG compliance badge are computed when the page is built, so they show up without a script. Only colors that a browser has to look up, such as `var(--brand)`, need [`setupColorPreview()`](/getting-started#configuration).
 
 ```md
 :::colors-contrast
@@ -19,12 +19,13 @@ The first two columns are foreground and background colors. A contrast ratio and
 **Result:**
 
 :::colors-contrast
-| Foreground | Background | Usage |
-| ---------- | ---------- | ----- |
-| #ffffff | #0059b3 | White on primary |
-| #1e293b | #ffffff | Body text |
-| #64748b | #ffffff | Muted text |
-:::
+
+| Foreground | Background | Usage            |
+| ---------- | ---------- | ---------------- |
+| #ffffff    | #0059b3    | White on primary |
+| #1e293b    | #ffffff    | Body text        |
+| #64748b    | #ffffff    | Muted text       |
+| :::        |
 
 Badges indicate WCAG 2.1 compliance:
 
@@ -44,34 +45,37 @@ This feature requires both `colorPreviewPlugin` and `setupColorPreview()` (clien
 ### Brand Text Combinations
 
 :::colors-contrast
-| Foreground | Background | Context |
-| ---------- | ---------- | ---------------------- |
-| #ffffff | #0059b3 | White on primary |
-| #ffffff | #16a34a | White on success |
-| #ffffff | #dc2626 | White on error |
-| #1e293b | #ffffff | Dark text on white |
-| #1e293b | #f1f5f9 | Dark text on light gray |
-| #64748b | #ffffff | Muted text on white |
-:::
+
+| Foreground | Background | Context                 |
+| ---------- | ---------- | ----------------------- |
+| #ffffff    | #0059b3    | White on primary        |
+| #ffffff    | #16a34a    | White on success        |
+| #ffffff    | #dc2626    | White on error          |
+| #1e293b    | #ffffff    | Dark text on white      |
+| #1e293b    | #f1f5f9    | Dark text on light gray |
+| #64748b    | #ffffff    | Muted text on white     |
+| :::        |
 
 ### Dark Mode Pairs
 
 :::colors-contrast
-| Foreground | Background | Context |
-| ---------- | ---------- | -------------------- |
-| #f8fafc | #0f172a | Light text on dark bg |
-| #4da6ff | #0f172a | Link on dark bg |
-| #94a3b8 | #0f172a | Muted on dark bg |
-| #fbbf24 | #0f172a | Warning on dark bg |
-:::
+
+| Foreground | Background | Context               |
+| ---------- | ---------- | --------------------- |
+| #f8fafc    | #0f172a    | Light text on dark bg |
+| #4da6ff    | #0f172a    | Link on dark bg       |
+| #94a3b8    | #0f172a    | Muted on dark bg      |
+| #fbbf24    | #0f172a    | Warning on dark bg    |
+| :::        |
 
 ### Button States
 
 :::colors-contrast
-| Foreground | Background | State |
-| ---------- | ---------- | ------- |
-| #ffffff | #2563eb | Default |
-| #ffffff | #1d4ed8 | Hover |
-| #ffffff | #1e40af | Active |
-| #94a3b8 | #e2e8f0 | Disabled |
-:::
+
+| Foreground | Background | State    |
+| ---------- | ---------- | -------- |
+| #ffffff    | #2563eb    | Default  |
+| #ffffff    | #1d4ed8    | Hover    |
+| #ffffff    | #1e40af    | Active   |
+| #94a3b8    | #e2e8f0    | Disabled |
+| :::        |

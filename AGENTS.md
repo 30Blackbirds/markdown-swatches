@@ -9,12 +9,15 @@ Plugin that renders color swatches next to CSS color values and Tailwind classes
 ```
 src/
 ├── colors.ts        # Color detection regex patterns, extractColor, findColorsInText
+├── named-colors.ts  # The named CSS colors and their hex values
+├── rgb.ts           # Any supported color as red, green, blue and alpha, without a browser
+├── contrast.ts      # WCAG ratio and badge, shared by render.ts and client.ts
 ├── tailwind.ts      # Tailwind v3 default palette + extractTailwindColor
 ├── render.ts        # HTML for swatches and :::colors blocks, free of any markdown parser
 ├── plugin.ts        # markdown-it adapter
 ├── marked.ts        # marked adapter
 ├── transformer.ts   # Shiki transformer (fenced code block swatches)
-├── client.ts        # Browser-side: hover tooltips, WCAG contrast, format conversion, click-to-copy
+├── client.ts        # Browser-side: hover tooltips, contrast of var() colors, format conversion, click-to-copy
 ├── style.css        # All styles including dark mode support
 └── index.ts         # Public API exports (server-side only)
 ```

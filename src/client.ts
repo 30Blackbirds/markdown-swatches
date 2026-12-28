@@ -1,12 +1,5 @@
-interface RGB {
-  r: number
-  g: number
-  b: number
-}
-
-interface RGBA extends RGB {
-  a: number
-}
+import { BLACK, WHITE, blend, contrastRatio, renderContrast, wcagBadge } from './contrast'
+import type { RGB, RGBA } from './contrast'
 
 interface HSL {
   h: number
@@ -47,15 +40,6 @@ function paintColor(color: string): RGBA | null {
   return { r, g, b, a: a / 255 }
 }
 
-/** What a color looks like on top of another */
-function blend(color: RGBA, under: RGB): RGB {
-  const mix = (top: number, bottom: number) => top * color.a + bottom * (1 - color.a)
-  return { r: mix(color.r, under.r), g: mix(color.g, under.g), b: mix(color.b, under.b) }
-}
-
-const WHITE: RGB = { r: 255, g: 255, b: 255 }
-const BLACK: RGB = { r: 0, g: 0, b: 0 }
-
 // ── Color conversions ──────────────────────────────────────────────
 
 function rgbToHex({ r, g, b }: RGB): string {
@@ -94,38 +78,6 @@ function formatHsl({ h, s, l }: HSL): string {
   return `hsl(${Math.round(h * 360)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%)`
 }
 
-// ── WCAG contrast ──────────────────────────────────────────────────
-
-function linearize(c: number): number {
-  const s = c / 255
-  return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4)
-}
-
-function relativeLuminance({ r, g, b }: RGB): number {
-  return 0.2126 * linearize(r) + 0.7152 * linearize(g) + 0.0722 * linearize(b)
-}
-
-function contrastRatio(c1: RGB, c2: RGB): number {
-  const l1 = relativeLuminance(c1)
-  const l2 = relativeLuminance(c2)
-  const lighter = Math.max(l1, l2)
-  const darker = Math.min(l1, l2)
-  return (lighter + 0.05) / (darker + 0.05)
-}
-
-function wcagLevel(ratio: number): string {
-  if (ratio >= 7) return 'AAA'
-  if (ratio >= 4.5) return 'AA'
-  if (ratio >= 3) return 'AA18'
-  return 'Fail'
-}
-
-function wcagBadge(ratio: number): string {
-  const level = wcagLevel(ratio)
-  const cls = level === 'Fail' ? 'fail' : level === 'AA18' ? 'aa18' : level === 'AAA' ? 'aaa' : 'aa'
-  return `<span class="cpt-wcag cpt-wcag--${cls}">${level}</span>`
-}
-
 // ── Tooltip positioning ────────────────────────────────────────────
 
 function positionTooltip(tooltip: HTMLElement, anchor: Element): void {
@@ -146,7 +98,7 @@ function positionTooltip(tooltip: HTMLElement, anchor: Element): void {
   tooltip.style.left = `${left + window.scrollX}px`
 }
 
-// ── Contrast cells (runtime WCAG computation) ──────────────────────
+// ── Contrast cells with colors that only a browser knows ───────────
 
 function initContrastCells(): void {
   const cells = document.querySelectorAll<HTMLElement>(
@@ -163,11 +115,7 @@ function initContrastCells(): void {
     const background = parseColor(bg)
     if (!text || !background) continue
 
-    // A background that lets light through is taken to lie on white
-    const under = blend(background, WHITE)
-    const ratio = contrastRatio(blend(text, under), under)
-    cell.innerHTML =
-      `<span class="cpt-contrast-ratio">${ratio.toFixed(2)}:1</span> ` + wcagBadge(ratio)
+    cell.innerHTML = renderContrast(text, background)
   }
 }
 
@@ -229,7 +177,7 @@ function copyWithSelection(text: string): boolean {
  * - Hover tooltip with color format conversions and WCAG contrast info
  * - Click to copy color value to clipboard
  * - Click to copy token table cell text
- * - Runtime WCAG contrast computation for :::colors-contrast tables
+ * - WCAG contrast in :::colors-contrast tables for colors such as var(--brand)
  * - Runtime CSS variable resolution for var(--*) in code blocks
  */
 export function setupColorPreview(): void {

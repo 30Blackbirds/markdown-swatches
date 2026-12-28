@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.6.0] - 2026-12-28
+
+### Added
+
+- Contrast ratios in `:::colors-contrast` are in the HTML, so they show up without JavaScript, in feeds and in apps that use the marked extension. The client script only works out colors that a browser has to look up, such as `var(--brand)`
+
 ## [0.5.2] - 2026-12-28
 
 ### Fixed

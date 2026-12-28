@@ -4,6 +4,7 @@ import MarkdownIt from 'markdown-it'
 import * as playwright from 'playwright'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { colorPreviewPlugin } from '../../src/index'
+import { NAMED_COLORS } from '../../src/named-colors'
 
 type BrowserName = 'chromium' | 'firefox' | 'webkit'
 const names = (process.env.BROWSERS ?? 'chromium').split(',') as BrowserName[]
@@ -14,6 +15,10 @@ const contrast = (...rows: string[]) =>
   md.render(
     `:::colors-contrast\n| Text | Back | Use |\n| --- | --- | --- |\n${rows.join('\n')}\n:::`,
   )
+
+/** The same without the ratios, as for colors that only the browser knows */
+const forBrowser = (...rows: string[]) =>
+  contrast(...rows).replace(/ data-initialized>.*?<\/td>/g, '></td>')
 
 let script: string
 beforeAll(async () => {
@@ -47,27 +52,85 @@ describe.each(names)('client in %s', (name) => {
   const tooltip = () => page.locator('.color-preview-tooltip.visible')
 
   it('works out contrast ratios', async () => {
-    await open(contrast('| #ffffff | #2563eb | A |', '| black | hsl(0 0% 100%) | B |'))
+    await open(forBrowser('| #ffffff | #2563eb | A |', '| black | hsl(0 0% 100%) | B |'))
     expect(await ratios()).toEqual(['5.17:1 AA', '21.00:1 AAA'])
   })
 
+  it('gives the ratio in the HTML too, and leaves it alone', async () => {
+    await page.setContent(contrast('| #ffffff | #2563eb | A |'))
+    expect(await ratios()).toEqual(['5.17:1 AA'])
+    await open(contrast('| #ffffff | #2563eb | A |').replace('5.17', '9.99'))
+    expect(await ratios()).toEqual(['9.99:1 AA'])
+  })
+
+  it('works out ratios for variables', async () => {
+    await open(
+      '<style>:root { --brand: #2563eb }</style>' + contrast('| #fff | var(--brand) | A |'),
+    )
+    expect(await ratios()).toEqual(['5.17:1 AA'])
+  })
+
+  it('agrees with the HTML about every kind of color', async () => {
+    const steps = [0, 13.5, 40, 77, 100]
+    const colors = [
+      ...NAMED_COLORS.keys(),
+      ...[
+        '#abc',
+        '#abc8',
+        '#12345678',
+        'rgb(1, 20, 200, 0.4)',
+        'rgb(10% 50% 90%)',
+        'rgb(none 9.5 300)',
+      ],
+      ...['hsl(0.4turn 50% 40%)', 'hsl(200grad 50% 40%)', 'hsl(2rad 50% 40%)', 'hsl(-30 90% 40%)'],
+      ...[
+        'oklab(60% 40% -20%)',
+        'oklab(0.6 none 0.1 / 50%)',
+        'oklch(70% 50% 1.5rad)',
+        'hsl(200 50 40)',
+      ],
+      ...steps.flatMap((a) =>
+        steps.flatMap((b) => [
+          `rgb(${a} ${b} ${a + b})`,
+          `hsl(${a * 3.6}, ${b}%, ${(a + b) / 2}%)`,
+          `oklch(${a}% ${b / 400} ${a + b})`,
+          `oklab(${a}% ${(b - 50) / 200} ${(50 - a) / 200} / ${b}%)`,
+        ]),
+      ),
+    ]
+    const rows = colors.map((color) => `| ${color} | #fff | |`)
+    await open(forBrowser(...rows))
+    const inBrowser = await ratios()
+    await page.setContent(contrast(...rows))
+    const inHtml = await ratios()
+
+    const far = colors
+      .map((color, i) => ({ color, html: inHtml[i], browser: inBrowser[i] }))
+      .filter(({ html, browser }) => {
+        // One step of 255 in a color may be rounded the other way
+        const [a, b] = [parseFloat(html), parseFloat(browser)]
+        return !(Math.abs(a - b) <= 0.015 * b)
+      })
+    expect(far).toEqual([])
+  })
+
   it('counts what shows through a color', async () => {
-    await open(contrast('| rgb(0 0 0 / 10%) | #fff | A |'))
+    await open(forBrowser('| rgb(0 0 0 / 10%) | #fff | A |'))
     expect(await ratios()).toEqual(['1.25:1 Fail'])
   })
 
   it('reads colors that are not computed to rgb', async () => {
-    await open(contrast('| oklch(100% 0 0) | oklch(0% 0 0) | A |'))
+    await open(forBrowser('| oklch(100% 0 0) | oklch(0% 0 0) | A |'))
     expect(await ratios()).toEqual(['21.00:1 AAA'])
   })
 
   it('gives no ratio for what is not a color', async () => {
-    await open(contrast('| #fff | bogus | A |', '| var(--unknown) | #fff | B |'))
+    await open(forBrowser('| #fff | bogus | A |', '| var(--unknown) | #fff | B |'))
     expect(await ratios()).toEqual(['', ''])
   })
 
   it('comes to rest, also with values it cannot read', async () => {
-    await open(contrast('| #fff | bogus | A |'))
+    await open(forBrowser('| #fff | bogus | A |'))
     const changes = await page.evaluate(async () => {
       let count = 0
       new MutationObserver((records) => (count += records.length)).observe(document.body, {
@@ -84,7 +147,7 @@ describe.each(names)('client in %s', (name) => {
     await open('<div class="vp-doc"></div>')
     await page.evaluate((html) => {
       document.querySelector('main')!.innerHTML = `<div class="vp-doc">${html}</div>`
-    }, contrast('| #000 | #fff | A |'))
+    }, forBrowser('| #000 | #fff | A |'))
     await expect.poll(ratios).toEqual(['21.00:1 AAA'])
   })
 
