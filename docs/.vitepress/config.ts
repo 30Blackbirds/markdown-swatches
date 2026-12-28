@@ -20,6 +20,7 @@ export default defineConfig({
         text: 'Introduction',
         items: [
           { text: 'Getting Started', link: '/getting-started' },
+          { text: 'Astro, Docusaurus and others', link: '/other-generators' },
           { text: 'marked', link: '/marked' },
         ],
       },

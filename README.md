@@ -5,7 +5,7 @@
 [![CI](https://github.com/30Blackbirds/vitepress-plugin-color-preview/actions/workflows/ci.yml/badge.svg)](https://github.com/30Blackbirds/vitepress-plugin-color-preview/actions/workflows/ci.yml)
 [![license](https://img.shields.io/npm/l/vitepress-plugin-color-preview)](LICENSE)
 
-Automatic color swatches for your VitePress documentation. Detects CSS color values and Tailwind classes in your markdown and renders inline previews. Also works [outside VitePress, with marked](#use-with-marked).
+Automatic color swatches for your VitePress documentation. Detects CSS color values and Tailwind classes in your markdown and renders inline previews. Also works outside VitePress: in [Astro, Docusaurus and others](#use-in-astro-docusaurus-and-others), and [with marked](#use-with-marked).
 
 [Live Demo](https://30blackbirds.github.io/vitepress-plugin-color-preview/) | [npm](https://www.npmjs.com/package/vitepress-plugin-color-preview) | [GitHub](https://github.com/30Blackbirds/vitepress-plugin-color-preview)
 
@@ -88,6 +88,17 @@ export default {
 ![Hover tooltip with format conversion and WCAG contrast](images/tooltip.png)
 
 The client setup enables interactive features: hover tooltips, click-to-copy, WCAG contrast cells, and CSS variable resolution. The CSS import is required for swatch styling. If you only want static swatches without interactivity, you can skip `setupColorPreview()` and just import the CSS.
+
+## Use in Astro, Docusaurus and others
+
+There is a plugin for [remark](https://github.com/remarkjs/remark) and one for [Sätteri](https://satteri.bruits.org), the Markdown parser in Astro. Both work in `.md` and `.mdx` files:
+
+```js
+import { remarkColorPreview } from 'vitepress-plugin-color-preview/remark'
+import { satteriColorPreview } from 'vitepress-plugin-color-preview/satteri'
+```
+
+See [the guide](https://30blackbirds.github.io/vitepress-plugin-color-preview/other-generators) for the setup in each of them.
 
 ## Use with marked
 

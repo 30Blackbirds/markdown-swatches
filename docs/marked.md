@@ -42,7 +42,7 @@ If you clean the output with a tool such as DOMPurify, keep the `class` and `sty
 
 ## Colors and fonts
 
-The style sheet uses the VitePress variables when they exist and plain values when they do not. Set these to match your own app:
+The style sheet uses the VitePress variables when they exist. Without them, text takes the color of your page. Set these to match your own app:
 
 ```css
 :root {
