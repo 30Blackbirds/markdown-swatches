@@ -5,15 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.8.0] - 2026-12-28
 
 ### Added
 
-- Swatches and `:::colors` blocks in Astro, Starlight, Docusaurus and other generators, in Markdown and in MDX: `remarkColorPreview` from `vitepress-plugin-color-preview/remark`, and `satteriColorPreview` from `vitepress-plugin-color-preview/satteri`
+- Swatches and `:::colors` blocks in Astro, Starlight, Docusaurus and other generators, in Markdown and in MDX: `remarkColorPreview` from `markdown-swatches/remark`, and `satteriColorPreview` from `markdown-swatches/satteri`
 - The dark style is also used with `data-theme="dark"`
 
 ### Changed
 
+- The package has a new name, `markdown-swatches`, since it is not only for VitePress. Install it instead of `vitepress-plugin-color-preview` and change the name in your imports. Nothing else is different
 - Outside VitePress, text in tables and labels takes the color of the page, so that it can be read on a dark one
 
 ## [0.7.0] - 2026-12-28

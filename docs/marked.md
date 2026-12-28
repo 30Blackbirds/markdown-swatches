@@ -3,13 +3,13 @@
 The same swatches and `:::colors` blocks work outside VitePress, in any app that renders markdown with [marked](https://marked.js.org) 15 or later.
 
 ```bash
-npm install vitepress-plugin-color-preview marked
+npm install markdown-swatches marked
 ```
 
 ```ts
 import { Marked } from 'marked'
-import { colorPreviewExtension } from 'vitepress-plugin-color-preview/marked'
-import 'vitepress-plugin-color-preview/style.css'
+import { colorPreviewExtension } from 'markdown-swatches/marked'
+import 'markdown-swatches/style.css'
 
 const marked = new Marked(colorPreviewExtension())
 const html = marked.parse('The primary color is `#3b82f6`.')

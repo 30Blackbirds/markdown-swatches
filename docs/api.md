@@ -2,14 +2,14 @@
 
 ## Server-side exports
 
-Imported from `vitepress-plugin-color-preview`.
+Imported from `markdown-swatches`.
 
 ### `colorPreviewPlugin`
 
 A markdown-it plugin that adds color swatches to inline code and enables `:::colors` palette blocks (including `:::colors-strip`, `:::colors-compare`, and `:::colors-contrast` variants).
 
 ```ts
-import { colorPreviewPlugin } from 'vitepress-plugin-color-preview'
+import { colorPreviewPlugin } from 'markdown-swatches'
 
 // In VitePress config:
 markdown: {
@@ -24,7 +24,7 @@ markdown: {
 A [Shiki transformer](https://shiki.style/guide/transformers) that adds color swatches inside fenced code blocks and marks `var(--*)` references for runtime resolution. Returns a transformer object.
 
 ```ts
-import { colorPreviewTransformer } from 'vitepress-plugin-color-preview'
+import { colorPreviewTransformer } from 'markdown-swatches'
 
 // In VitePress config:
 markdown: {
@@ -37,7 +37,7 @@ markdown: {
 Checks if a string is an exact color value. Returns the color string or `null`.
 
 ```ts
-import { extractColor } from 'vitepress-plugin-color-preview'
+import { extractColor } from 'markdown-swatches'
 
 extractColor('#ff6600') // '#ff6600'
 extractColor('rebeccapurple') // 'rebeccapurple'
@@ -51,7 +51,7 @@ extractColor('hello') // null
 Finds all color values within a string. Returns an array of matches with position info.
 
 ```ts
-import { findColorsInText } from 'vitepress-plugin-color-preview'
+import { findColorsInText } from 'markdown-swatches'
 
 findColorsInText('color: #ff6600; background: rgb(0, 128, 255);')
 // [
@@ -65,7 +65,7 @@ findColorsInText('color: #ff6600; background: rgb(0, 128, 255);')
 Checks if a string is a valid CSS named color.
 
 ```ts
-import { isNamedColor } from 'vitepress-plugin-color-preview'
+import { isNamedColor } from 'markdown-swatches'
 
 isNamedColor('coral') // true
 isNamedColor('rebeccapurple') // true
@@ -77,7 +77,7 @@ isNamedColor('banana') // false
 Resolves a Tailwind CSS utility class to its hex color. Returns the hex string or `null`. Supports all default Tailwind v3 colors.
 
 ```ts
-import { extractTailwindColor } from 'vitepress-plugin-color-preview'
+import { extractTailwindColor } from 'markdown-swatches'
 
 extractTailwindColor('bg-blue-500') // '#3b82f6'
 extractTailwindColor('text-red-600') // '#dc2626'
@@ -88,21 +88,21 @@ extractTailwindColor('bg-custom-500') // null
 
 ## marked
 
-Imported from `vitepress-plugin-color-preview/marked`.
+Imported from `markdown-swatches/marked`.
 
 ### `colorPreviewExtension()`
 
 A [marked](https://marked.js.org) extension with the same inline swatches and `:::colors` blocks as `colorPreviewPlugin`. See [marked](/marked).
 
 ```ts
-import { colorPreviewExtension } from 'vitepress-plugin-color-preview/marked'
+import { colorPreviewExtension } from 'markdown-swatches/marked'
 
 marked.use(colorPreviewExtension())
 ```
 
 ## remark
 
-Imported from `vitepress-plugin-color-preview/remark`.
+Imported from `markdown-swatches/remark`.
 
 ### `remarkColorPreview`
 
@@ -114,7 +114,7 @@ A [remark](https://github.com/remarkjs/remark) plugin with the same inline swatc
 
 ## Sätteri
 
-Imported from `vitepress-plugin-color-preview/satteri`.
+Imported from `markdown-swatches/satteri`.
 
 ### `satteriColorPreview()`
 
@@ -122,14 +122,14 @@ The same for [Sätteri](https://satteri.bruits.org), the Markdown parser in Astr
 
 ## Client-side exports
 
-Imported from `vitepress-plugin-color-preview/client`.
+Imported from `markdown-swatches/client`.
 
 ### `setupColorPreview()`
 
 Initializes interactive features using event delegation on `document`. Call once after the DOM is ready.
 
 ```ts
-import { setupColorPreview } from 'vitepress-plugin-color-preview/client'
+import { setupColorPreview } from 'markdown-swatches/client'
 
 // In VitePress theme:
 onMounted(() => setupColorPreview())
@@ -150,10 +150,10 @@ onMounted(() => setupColorPreview())
 
 ## CSS
 
-Imported from `vitepress-plugin-color-preview/style.css`.
+Imported from `markdown-swatches/style.css`.
 
 ```ts
-import 'vitepress-plugin-color-preview/style.css'
+import 'markdown-swatches/style.css'
 ```
 
 This import is **required** for swatches to render correctly. It includes styles for:
