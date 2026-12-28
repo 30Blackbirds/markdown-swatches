@@ -1,6 +1,6 @@
 {
   "name": "vitepress-plugin-color-preview",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "description": "Color swatches next to color codes in markdown, for VitePress, markdown-it and marked",
   "type": "module",
   "main": "./dist/index.js",

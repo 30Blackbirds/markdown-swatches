@@ -60,7 +60,7 @@ export default {
 - `style.css` — Required. Styles for swatches, tooltips, palettes, strips, and tables.
 - `setupColorPreview()` — Optional. Enables hover tooltips, click-to-copy, contrast cells, and CSS var swatches.
 
-If you only want static swatches without interactivity, skip `setupColorPreview()` and just import the CSS. Note that `:::colors-contrast` WCAG badges and `var()` code block swatches require `setupColorPreview()` since they are computed at runtime.
+If you only want static swatches without interactivity, skip `setupColorPreview()` and just import the CSS. Contrast ratios are in the HTML and need no script, apart from colors that only a browser knows, such as `var(--brand)`. Swatches for `var()` in code blocks need `setupColorPreview()` too.
 
 ---
 
@@ -243,7 +243,7 @@ Requires `colorPreviewPlugin` in VitePress config and `setupColorPreview()` clie
 :::
 ```
 
-The first two columns are foreground and background colors. A contrast ratio and WCAG compliance badge are computed automatically at runtime. Badges: AAA (≥ 7:1), AA (≥ 4.5:1), AA18 (≥ 3:1, large text only), Fail (< 3:1).
+The first two columns are foreground and background colors. A contrast ratio and WCAG compliance badge are computed when the page is built. Only colors such as `var(--brand)` need `setupColorPreview()`. Badges: AAA (≥ 7:1), AA (≥ 4.5:1), AA18 (≥ 3:1, large text only), Fail (< 3:1).
 
 ---
 
@@ -422,7 +422,7 @@ import { setupColorPreview } from 'vitepress-plugin-color-preview/client'
 onMounted(() => setupColorPreview())
 ```
 
-Enables: hover tooltips (HEX/RGB/HSL + WCAG contrast), click-to-copy on swatches and table cells, runtime WCAG contrast computation for `:::colors-contrast`, runtime CSS variable resolution for `var(--*)` in code blocks.
+Enables: hover tooltips (HEX/RGB/HSL + WCAG contrast), click-to-copy on swatches and table cells, WCAG contrast in `:::colors-contrast` for colors such as `var(--brand)`, runtime CSS variable resolution for `var(--*)` in code blocks.
 
 ### CSS
 

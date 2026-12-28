@@ -68,7 +68,7 @@ export default {
 | `style.css`           | Required — styles for swatches, tooltips, palettes, strips, and tables                 |
 | `setupColorPreview()` | Optional — enables hover tooltips, click-to-copy, contrast cells, and CSS var swatches |
 
-If you only want static swatches without interactivity, you can skip `setupColorPreview()` and just import the CSS. Note that `:::colors-contrast` WCAG badges and `var()` code block swatches require `setupColorPreview()` since they are computed at runtime.
+If you only want static swatches without interactivity, you can skip `setupColorPreview()` and just import the CSS. Contrast ratios are in the HTML and need no script, apart from colors that only a browser knows, such as `var(--brand)`. Swatches for `var()` in code blocks need it too.
 
 ## Minimal setup
 

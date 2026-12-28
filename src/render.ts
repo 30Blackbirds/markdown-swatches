@@ -1,4 +1,6 @@
 import { extractColor } from './colors'
+import { renderContrast } from './contrast'
+import { toRgba } from './rgb'
 import { extractTailwindColor } from './tailwind'
 
 /**
@@ -240,8 +242,12 @@ function renderContrastTable(lines: string[]): string {
     html += `<code>${escapeHtml(fg)} / ${escapeHtml(bg)}</code>`
     html += `</div></td>`
 
-    // Contrast cell — computed at runtime
-    html += `<td class="color-contrast-cell" data-fg="${fgEsc}" data-bg="${bgEsc}"></td>`
+    // Contrast cell — without a ratio, the client script asks the browser about the colors
+    const text = toRgba(fgResolved)
+    const background = toRgba(bgResolved)
+    const ratio = text && background ? renderContrast(text, background) : ''
+    const done = ratio ? ' data-initialized' : ''
+    html += `<td class="color-contrast-cell" data-fg="${fgEsc}" data-bg="${bgEsc}"${done}>${ratio}</td>`
 
     // Remaining metadata columns
     for (let i = 2; i < row.length; i++) {

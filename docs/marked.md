@@ -21,7 +21,7 @@ const html = marked.parse('The primary color is `#3b82f6`.')
 | --------------------------------------- | ------ | --------------------------- |
 | Inline colors and Tailwind classes      | Yes    | No                          |
 | Palettes, strips, token tables, compare | Yes    | No                          |
-| Contrast tables                         | Yes    | Yes, for the ratios         |
+| Contrast tables                         | Yes    | Only for `var()` colors     |
 | Tooltips and click to copy              | Yes    | Yes                         |
 | Fenced code blocks                      | No     | —                           |
 

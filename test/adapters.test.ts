@@ -74,12 +74,32 @@ describe.each(adapters)('%s', (_name, render) => {
     expect(html).toContain('data-color="#2563eb"')
   })
 
-  it('leaves the ratio of a contrast table to the client', () => {
-    const html = render(
-      ':::colors-contrast\n| Text | Back |\n| --- | --- |\n| #ffffff | #2563eb |\n:::',
+  const contrastCell = (text: string, back: string) =>
+    render(`:::colors-contrast\n| Text | Back |\n| --- | --- |\n| ${text} | ${back} |\n:::`).match(
+      /<td class="color-contrast-cell".*?<\/td>/,
+    )?.[0]
+
+  it.each([
+    ['#ffffff', '#2563eb', '5.17:1</span> <span class="cpt-wcag cpt-wcag--aa">AA<'],
+    ['black', 'hsl(0 0% 100%)', '21.00:1</span> <span class="cpt-wcag cpt-wcag--aaa">AAA<'],
+    ['white', 'bg-blue-600', '5.17:1</span> <span class="cpt-wcag cpt-wcag--aa">AA<'],
+    ['rgb(0 0 0 / 10%)', '#fff', '1.25:1</span> <span class="cpt-wcag cpt-wcag--fail">Fail<'],
+    ['oklch(100% 0 0)', 'oklch(0% 0 0)', '21.00:1</span>'],
+    ['#949494', '#fff', '3.03:1</span> <span class="cpt-wcag cpt-wcag--aa18">AA18<'],
+  ])('writes the ratio of %s on %s', (text, back, expected) => {
+    expect(contrastCell(text, back)).toContain(
+      `data-initialized><span class="cpt-contrast-ratio">${expected}`,
     )
-    expect(html).toContain('class="color-contrast-cell" data-fg="#ffffff" data-bg="#2563eb"')
   })
+
+  it.each(['var(--brand)', 'bogus', 'lab(50% 20 20)'])(
+    'leaves the ratio of %s to the client',
+    (color) => {
+      expect(contrastCell('#fff', color)).toBe(
+        `<td class="color-contrast-cell" data-fg="#fff" data-bg="${color}"></td>`,
+      )
+    },
+  )
 
   it('lets a block without an end run to the end', () => {
     expect(render(':::colors\n#ef4444')).toContain('data-color="#ef4444"')

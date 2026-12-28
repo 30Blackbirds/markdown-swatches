@@ -123,7 +123,7 @@ onMounted(() => setupColorPreview())
 | Click to copy    | Click any swatch      | Copies the color value to clipboard with visual feedback |
 | Cell copy        | Click any table cell  | Copies cell text on `[data-copy]` elements               |
 | WCAG badges      | Included in tooltip   | AA/AAA compliance badges against white and black         |
-| Contrast cells   | `:::colors-contrast`  | Computes WCAG ratio and badge for fg/bg pairs at runtime |
+| Contrast cells   | `:::colors-contrast`  | WCAG ratio and badge for colors such as `var(--brand)`   |
 | CSS var swatches | `var(--*)` in code    | Resolves CSS variables and injects swatches at runtime   |
 
 ## CSS
