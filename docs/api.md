@@ -100,6 +100,26 @@ import { colorPreviewExtension } from 'vitepress-plugin-color-preview/marked'
 marked.use(colorPreviewExtension())
 ```
 
+## remark
+
+Imported from `vitepress-plugin-color-preview/remark`.
+
+### `remarkColorPreview`
+
+A [remark](https://github.com/remarkjs/remark) plugin with the same inline swatches and `:::colors` blocks, for Markdown and MDX. See [Astro, Docusaurus and others](/other-generators).
+
+| Option | Default | What it does                                                                                            |
+| ------ | ------- | ------------------------------------------------------------------------------------------------------- |
+| `jsx`  | `false` | Keeps inline colors away from a code component of the site. Needed in Docusaurus, and only works in MDX |
+
+## Sätteri
+
+Imported from `vitepress-plugin-color-preview/satteri`.
+
+### `satteriColorPreview()`
+
+The same for [Sätteri](https://satteri.bruits.org), the Markdown parser in Astro.
+
 ## Client-side exports
 
 Imported from `vitepress-plugin-color-preview/client`.
@@ -145,4 +165,4 @@ This import is **required** for swatches to render correctly. It includes styles
 - `:::colors-compare` and `:::colors-contrast` tables
 - Hover tooltips
 - Click-to-copy feedback animation (swatches and table cells)
-- Dark mode support (via VitePress `.dark` class)
+- Dark mode support (the class `dark`, or `data-theme="dark"`)

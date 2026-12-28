@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Plugin that renders color swatches next to CSS color values and Tailwind classes in markdown, for VitePress (markdown-it) and marked. Published on npm as `vitepress-plugin-color-preview`.
+Plugin that renders color swatches next to CSS color values and Tailwind classes in markdown, for VitePress (markdown-it), marked, and generators with remark or Sätteri (Astro, Docusaurus). Published on npm as `vitepress-plugin-color-preview`.
 
 ## Architecture
 
@@ -16,6 +16,10 @@ src/
 ├── render.ts        # HTML for swatches and :::colors blocks, free of any markdown parser
 ├── plugin.ts        # markdown-it adapter
 ├── marked.ts        # marked adapter
+├── remark.ts        # remark adapter (Docusaurus, Astro), also for MDX
+├── satteri.ts       # Sätteri adapter (Astro)
+├── tree.ts          # What remark and Sätteri share: finds blocks in the tree, makes nodes
+├── hast.ts          # Reads the HTML of render.ts as elements, since MDX takes no HTML
 ├── transformer.ts   # Shiki transformer (fenced code block swatches)
 ├── keyboard.ts      # Browser-side: tab order, arrow keys and names of swatches
 ├── client.ts        # Browser-side: hover tooltips, contrast of var() colors, format conversion, click-to-copy
@@ -27,6 +31,7 @@ Three entry points are built by tsup:
 
 - `dist/index.js` — server-side (markdown-it plugin + Shiki transformer + utilities)
 - `dist/marked.js` — marked extension
+- `dist/remark.js`, `dist/satteri.js` — plugins for remark and Sätteri
 - `dist/client.js` — browser-side (setupColorPreview interactive features)
 - `dist/style.css` — copied from src during build
 

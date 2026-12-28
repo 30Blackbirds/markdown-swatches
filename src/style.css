@@ -99,7 +99,12 @@
 .palette-label {
   font-size: 0.75em;
   font-family: var(--vp-font-family-mono, monospace);
-  color: var(--vp-c-text-2, #666);
+  color: var(--vp-c-text-2, color-mix(in srgb, currentColor 75%, transparent));
+}
+
+/* Themes such as Starlight put a margin between all elements of a page */
+:is(.color-palette, .color-strip, .color-token-color, .color-contrast-pair) * {
+  margin: 0;
 }
 
 /* ── Token table ──────────────────────────────────────────────── */
@@ -110,6 +115,7 @@
 }
 
 .color-token-table table {
+  margin: 0;
   width: 100%;
   border-collapse: collapse;
   font-size: 14px;
@@ -120,14 +126,14 @@
   padding: 8px 12px;
   font-weight: 600;
   font-size: 13px;
-  color: var(--vp-c-text-2, #666);
-  border-bottom: 2px solid var(--vp-c-border, #e2e2e3);
+  color: var(--vp-c-text-2, color-mix(in srgb, currentColor 75%, transparent));
+  border-bottom: 2px solid var(--vp-c-border, rgba(128, 128, 128, 0.3));
 }
 
 .color-token-table tbody td {
   padding: 10px 12px;
-  border-bottom: 1px solid var(--vp-c-border, #e2e2e3);
-  color: var(--vp-c-text-1, #333);
+  border-bottom: 1px solid var(--vp-c-border, rgba(128, 128, 128, 0.3));
+  color: var(--vp-c-text-1, inherit);
   vertical-align: middle;
 }
 
@@ -276,7 +282,7 @@
 .strip-label {
   font-size: 0.7em;
   font-family: var(--vp-font-family-mono, monospace);
-  color: var(--vp-c-text-2, #666);
+  color: var(--vp-c-text-2, color-mix(in srgb, currentColor 75%, transparent));
   padding: 4px 2px;
   text-align: center;
   overflow: hidden;
@@ -299,7 +305,7 @@
   font-family: var(--vp-font-family-mono, monospace);
   background: none;
   padding: 0;
-  color: var(--vp-c-text-2, #666);
+  color: var(--vp-c-text-2, color-mix(in srgb, currentColor 75%, transparent));
 }
 
 .color-contrast-cell {
@@ -323,8 +329,9 @@
   position: absolute;
   z-index: 9999;
   pointer-events: none;
-  background: var(--vp-c-bg-elv, #fff);
-  border: 1px solid var(--vp-c-border, #e2e2e3);
+  color: var(--vp-c-text-1, var(--cpt-tooltip-text, #333));
+  background: var(--vp-c-bg-elv, var(--cpt-tooltip-bg, #fff));
+  border: 1px solid var(--vp-c-border, rgba(128, 128, 128, 0.3));
   border-radius: 8px;
   padding: 10px 12px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
@@ -370,8 +377,9 @@
 .cpt-formats code {
   font-size: 11px;
   font-family: var(--vp-font-family-mono, monospace);
-  color: var(--vp-c-text-1, #333);
+  color: inherit;
   background: none;
+  border: 0;
   padding: 0;
 }
 
@@ -380,8 +388,8 @@
   flex-direction: column;
   gap: 2px;
   font-size: 11px;
-  color: var(--vp-c-text-2, #666);
-  border-top: 1px solid var(--vp-c-border, #e2e2e3);
+  color: var(--vp-c-text-2, color-mix(in srgb, currentColor 75%, transparent));
+  border-top: 1px solid var(--vp-c-border, rgba(128, 128, 128, 0.3));
   padding-top: 6px;
 }
 
@@ -456,27 +464,29 @@
   }
 }
 
-/* ── Dark mode (VitePress) ─────────────────────────────────────── */
+/* ── Dark mode: `.dark` in VitePress, `data-theme` in Docusaurus and Starlight ── */
 
-.dark .color-swatch,
-.dark .palette-swatch,
-.dark .color-token-swatch,
-.dark .strip-color {
+:is(.dark, [data-theme='dark']) .color-swatch,
+:is(.dark, [data-theme='dark']) .palette-swatch,
+:is(.dark, [data-theme='dark']) .color-token-swatch,
+:is(.dark, [data-theme='dark']) .strip-color {
   --cpt-border: rgba(255, 255, 255, 0.15);
   --cpt-checker-a: #333;
   --cpt-checker-b: #1a1a1a;
 }
 
-.dark .color-preview-tooltip {
+:is(.dark, [data-theme='dark']) .color-preview-tooltip {
+  --cpt-tooltip-bg: #262629;
+  --cpt-tooltip-text: #eee;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
 }
 
-.dark .cpt-preview {
+:is(.dark, [data-theme='dark']) .cpt-preview {
   background-image:
     linear-gradient(var(--swatch, transparent), var(--swatch, transparent)),
     repeating-conic-gradient(#333 0% 25%, #1a1a1a 0% 50%);
 }
 
-.dark .color-strip {
+:is(.dark, [data-theme='dark']) .color-strip {
   --cpt-border: rgba(255, 255, 255, 0.15);
 }

@@ -2,7 +2,7 @@ import { defineConfig } from 'tsup'
 import { copyFileSync } from 'node:fs'
 
 export default defineConfig({
-  entry: ['src/index.ts', 'src/marked.ts', 'src/client.ts'],
+  entry: ['src/index.ts', 'src/marked.ts', 'src/remark.ts', 'src/satteri.ts', 'src/client.ts'],
   format: ['esm'],
   dts: true,
   clean: true,
