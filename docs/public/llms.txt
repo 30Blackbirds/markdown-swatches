@@ -3,21 +3,21 @@
 > Automatic color swatches for VitePress documentation. Detects CSS color values and Tailwind classes in markdown and renders inline previews with hover tooltips and click-to-copy.
 
 - npm: https://www.npmjs.com/package/markdown-swatches
-- GitHub: https://github.com/30Blackbirds/vitepress-plugin-color-preview
+- GitHub: https://github.com/30Blackbirds/markdown-swatches
 
 ## Docs
 
-- [Getting Started](https://30blackbirds.github.io/vitepress-plugin-color-preview/getting-started): Installation and configuration
-- [marked](https://30blackbirds.github.io/vitepress-plugin-color-preview/marked): The same swatches in apps that render markdown with marked
-- [Inline Colors](https://30blackbirds.github.io/vitepress-plugin-color-preview/inline): Inline code color swatches
-- [Code Blocks](https://30blackbirds.github.io/vitepress-plugin-color-preview/code-blocks): Fenced code block swatches and CSS var() resolution
-- [Color Palettes](https://30blackbirds.github.io/vitepress-plugin-color-preview/palette): :::colors palette container
-- [Color Strips](https://30blackbirds.github.io/vitepress-plugin-color-preview/strip): :::colors-strip continuous color bars
-- [Token Table](https://30blackbirds.github.io/vitepress-plugin-color-preview/tokens): Token table with color, name, variable, purpose (click cells to copy)
-- [Understanding Tokens](https://30blackbirds.github.io/vitepress-plugin-color-preview/understanding-tokens): What design tokens are and how to document them
-- [Token Comparison](https://30blackbirds.github.io/vitepress-plugin-color-preview/compare): :::colors-compare side-by-side token variants
-- [Contrast Checker](https://30blackbirds.github.io/vitepress-plugin-color-preview/contrast): :::colors-contrast WCAG contrast ratio checker
-- [Understanding Contrast](https://30blackbirds.github.io/vitepress-plugin-color-preview/understanding-contrast): What AA, AA18, AAA and contrast ratios mean
-- [Tailwind Classes](https://30blackbirds.github.io/vitepress-plugin-color-preview/tailwind): Tailwind CSS class detection
-- [API Reference](https://30blackbirds.github.io/vitepress-plugin-color-preview/api): Exported functions and utilities
-- [Full documentation](https://30blackbirds.github.io/vitepress-plugin-color-preview/llms-full.txt): Complete docs in a single file
+- [Getting Started](https://30blackbirds.github.io/markdown-swatches/getting-started): Installation and configuration
+- [marked](https://30blackbirds.github.io/markdown-swatches/marked): The same swatches in apps that render markdown with marked
+- [Inline Colors](https://30blackbirds.github.io/markdown-swatches/inline): Inline code color swatches
+- [Code Blocks](https://30blackbirds.github.io/markdown-swatches/code-blocks): Fenced code block swatches and CSS var() resolution
+- [Color Palettes](https://30blackbirds.github.io/markdown-swatches/palette): :::colors palette container
+- [Color Strips](https://30blackbirds.github.io/markdown-swatches/strip): :::colors-strip continuous color bars
+- [Token Table](https://30blackbirds.github.io/markdown-swatches/tokens): Token table with color, name, variable, purpose (click cells to copy)
+- [Understanding Tokens](https://30blackbirds.github.io/markdown-swatches/understanding-tokens): What design tokens are and how to document them
+- [Token Comparison](https://30blackbirds.github.io/markdown-swatches/compare): :::colors-compare side-by-side token variants
+- [Contrast Checker](https://30blackbirds.github.io/markdown-swatches/contrast): :::colors-contrast WCAG contrast ratio checker
+- [Understanding Contrast](https://30blackbirds.github.io/markdown-swatches/understanding-contrast): What AA, AA18, AAA and contrast ratios mean
+- [Tailwind Classes](https://30blackbirds.github.io/markdown-swatches/tailwind): Tailwind CSS class detection
+- [API Reference](https://30blackbirds.github.io/markdown-swatches/api): Exported functions and utilities
+- [Full documentation](https://30blackbirds.github.io/markdown-swatches/llms-full.txt): Complete docs in a single file

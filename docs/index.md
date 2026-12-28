@@ -8,7 +8,7 @@ hero:
     - text: Get Started
       link: /getting-started
     - text: View on GitHub
-      link: https://github.com/30Blackbirds/vitepress-plugin-color-preview
+      link: https://github.com/30Blackbirds/markdown-swatches
       theme: alt
     - text: npm
       link: https://www.npmjs.com/package/markdown-swatches

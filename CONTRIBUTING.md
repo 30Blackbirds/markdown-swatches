@@ -5,8 +5,8 @@ Thanks for your interest in contributing!
 ## Setup
 
 ```bash
-git clone https://github.com/30Blackbirds/vitepress-plugin-color-preview.git
-cd vitepress-plugin-color-preview
+git clone https://github.com/30Blackbirds/markdown-swatches.git
+cd markdown-swatches
 npm install
 ```
 
