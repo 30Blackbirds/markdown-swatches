@@ -4,7 +4,7 @@ import { colorPreviewPlugin, colorPreviewTransformer } from '../../src/index'
 export default defineConfig({
   title: 'markdown-swatches',
   description: 'Color swatches in Markdown, for VitePress, Astro, Docusaurus and marked',
-  base: '/vitepress-plugin-color-preview/',
+  base: '/markdown-swatches/',
   head: [
     ['meta', { property: 'og:title', content: 'markdown-swatches' }],
     [
@@ -56,7 +56,7 @@ export default defineConfig({
       },
     ],
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/30Blackbirds/vitepress-plugin-color-preview' },
+      { icon: 'github', link: 'https://github.com/30Blackbirds/markdown-swatches' },
     ],
   },
   markdown: {

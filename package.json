@@ -1,6 +1,6 @@
 {
   "name": "markdown-swatches",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Color swatches next to color codes in markdown, for VitePress, Astro, Docusaurus, markdown-it, marked and remark",
   "type": "module",
   "main": "./dist/index.js",
@@ -61,12 +61,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/30Blackbirds/vitepress-plugin-color-preview.git"
+    "url": "https://github.com/30Blackbirds/markdown-swatches.git"
   },
   "bugs": {
-    "url": "https://github.com/30Blackbirds/vitepress-plugin-color-preview/issues"
+    "url": "https://github.com/30Blackbirds/markdown-swatches/issues"
   },
-  "homepage": "https://30blackbirds.github.io/vitepress-plugin-color-preview/",
+  "homepage": "https://30blackbirds.github.io/markdown-swatches/",
   "peerDependencies": {
     "markdown-it": ">=13.0.0",
     "marked": ">=15.0.0"

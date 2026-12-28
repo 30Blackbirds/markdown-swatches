@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.8.1] - 2026-12-28
+
+### Changed
+
+- The repository and the documentation have moved to [30Blackbirds/markdown-swatches](https://github.com/30Blackbirds/markdown-swatches) and [30blackbirds.github.io/markdown-swatches](https://30blackbirds.github.io/markdown-swatches/). The code is the same as in 0.8.0
+
 ## [0.8.0] - 2026-12-28
 
 ### Added

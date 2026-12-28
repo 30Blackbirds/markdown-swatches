@@ -2,14 +2,14 @@
 
 [![npm version](https://img.shields.io/npm/v/markdown-swatches)](https://www.npmjs.com/package/markdown-swatches)
 [![npm downloads](https://img.shields.io/npm/dm/markdown-swatches)](https://www.npmjs.com/package/markdown-swatches)
-[![CI](https://github.com/30Blackbirds/vitepress-plugin-color-preview/actions/workflows/ci.yml/badge.svg)](https://github.com/30Blackbirds/vitepress-plugin-color-preview/actions/workflows/ci.yml)
+[![CI](https://github.com/30Blackbirds/markdown-swatches/actions/workflows/ci.yml/badge.svg)](https://github.com/30Blackbirds/markdown-swatches/actions/workflows/ci.yml)
 [![license](https://img.shields.io/npm/l/markdown-swatches)](LICENSE)
 
 Automatic color swatches for Markdown in VitePress, Astro, Docusaurus and more. Detects CSS color values and Tailwind classes in your markdown and renders inline previews. See the setup for [Astro, Docusaurus and others](#use-in-astro-docusaurus-and-others), and [with marked](#use-with-marked).
 
 > This package was called `vitepress-plugin-color-preview` until version 0.7. To move, install `markdown-swatches` and change the name in your imports.
 
-[Live Demo](https://30blackbirds.github.io/vitepress-plugin-color-preview/) | [npm](https://www.npmjs.com/package/markdown-swatches) | [GitHub](https://github.com/30Blackbirds/vitepress-plugin-color-preview)
+[Live Demo](https://30blackbirds.github.io/markdown-swatches/) | [npm](https://www.npmjs.com/package/markdown-swatches) | [GitHub](https://github.com/30Blackbirds/markdown-swatches)
 
 ![Inline swatches and color palettes](images/front.png)
 
@@ -100,7 +100,7 @@ import { remarkColorPreview } from 'markdown-swatches/remark'
 import { satteriColorPreview } from 'markdown-swatches/satteri'
 ```
 
-See [the guide](https://30blackbirds.github.io/vitepress-plugin-color-preview/other-generators) for the setup in each of them.
+See [the guide](https://30blackbirds.github.io/markdown-swatches/other-generators) for the setup in each of them.
 
 ## Use with marked
 
@@ -114,7 +114,7 @@ import 'markdown-swatches/style.css'
 const marked = new Marked(colorPreviewExtension())
 ```
 
-`setupColorPreview()` works here too. See [the marked page](https://30blackbirds.github.io/vitepress-plugin-color-preview/marked) for code blocks, HTML cleaning and theming.
+`setupColorPreview()` works here too. See [the marked page](https://30blackbirds.github.io/markdown-swatches/marked) for code blocks, HTML cleaning and theming.
 
 ## Usage
 

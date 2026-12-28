@@ -6,7 +6,7 @@ If you discover a security vulnerability in this project, please report it respo
 
 **Do not open a public issue.**
 
-Instead, email security concerns to the maintainers via [GitHub private vulnerability reporting](https://github.com/30Blackbirds/vitepress-plugin-color-preview/security/advisories/new).
+Instead, email security concerns to the maintainers via [GitHub private vulnerability reporting](https://github.com/30Blackbirds/markdown-swatches/security/advisories/new).
 
 We will acknowledge your report within 48 hours and aim to release a fix within 7 days for confirmed vulnerabilities.
 
