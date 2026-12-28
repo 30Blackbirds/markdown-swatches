@@ -28,13 +28,12 @@ Tailwind classes: `bg-blue-500` `text-emerald-600` `border-rose-400`
 :::
 
 :::colors-contrast
-
-| Foreground | Background | Usage            |
+| Foreground | Background | Usage |
 | ---------- | ---------- | ---------------- |
-| #ffffff    | #2563eb    | White on primary |
-| #1e293b    | #ffffff    | Body text        |
-| #64748b    | #f1f5f9    | Muted text       |
-| :::        |
+| #ffffff | #2563eb | White on primary |
+| #1e293b | #ffffff | Body text |
+| #64748b | #f1f5f9 | Muted text |
+:::
 
 ## Features
 
