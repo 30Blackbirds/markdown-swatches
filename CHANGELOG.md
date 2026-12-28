@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - The repository and the documentation have moved to [30Blackbirds/markdown-swatches](https://github.com/30Blackbirds/markdown-swatches) and [30blackbirds.github.io/markdown-swatches](https://30blackbirds.github.io/markdown-swatches/). The code is the same as in 0.8.0
+- A new README, with pictures and a setup for each generator
 
 ## [0.8.0] - 2026-12-28
 

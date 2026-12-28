@@ -1,83 +1,50 @@
 # markdown-swatches
 
+Write a color in Markdown and see it. `markdown-swatches` puts a swatch next to every color code, and turns lists of colors into palettes, token tables and contrast checks. For VitePress, Astro, Starlight, Docusaurus, and anything else with markdown-it, remark or marked.
+
 [![npm version](https://img.shields.io/npm/v/markdown-swatches)](https://www.npmjs.com/package/markdown-swatches)
-[![npm downloads](https://img.shields.io/npm/dm/markdown-swatches)](https://www.npmjs.com/package/markdown-swatches)
 [![CI](https://github.com/30Blackbirds/markdown-swatches/actions/workflows/ci.yml/badge.svg)](https://github.com/30Blackbirds/markdown-swatches/actions/workflows/ci.yml)
 [![license](https://img.shields.io/npm/l/markdown-swatches)](LICENSE)
 
-Automatic color swatches for Markdown in VitePress, Astro, Docusaurus and more. Detects CSS color values and Tailwind classes in your markdown and renders inline previews. See the setup for [Astro, Docusaurus and others](#use-in-astro-docusaurus-and-others), and [with marked](#use-with-marked).
+![Markdown with color codes on the left, and the same text with swatches, a palette and a contrast table on the right](https://raw.githubusercontent.com/30Blackbirds/markdown-swatches/main/images/front.png)
 
-> This package was called `vitepress-plugin-color-preview` until version 0.7. To move, install `markdown-swatches` and change the name in your imports.
+**[See it live](https://30blackbirds.github.io/markdown-swatches/)** · [Documentation](https://30blackbirds.github.io/markdown-swatches/getting-started) · [Changelog](CHANGELOG.md)
 
-[Live Demo](https://30blackbirds.github.io/markdown-swatches/) | [npm](https://www.npmjs.com/package/markdown-swatches) | [GitHub](https://github.com/30Blackbirds/markdown-swatches)
+## Why use it
 
-![Inline swatches and color palettes](images/front.png)
+- **Nothing new to learn.** A color in backticks gets its swatch, also in Markdown you have already written.
+- **Made for design systems.** Palettes, token tables, states side by side and WCAG contrast come from plain Markdown.
+- **Useful when you point at it.** See the color as HEX, RGB and HSL with its contrast, and click to copy.
+- **Works without a mouse, and in the dark.** Everything can be reached with the keyboard, and the dark style follows your site.
 
-## Features
-
-- **Inline code swatches** — `#3b82f6`, `rgb(239, 68, 68)`, `hsl(142, 71%, 45%)`, `rebeccapurple`
-- **Fenced code blocks** — swatches inside CSS, SCSS, JS, TS code blocks
-- **CSS variable resolution** — `var(--vp-c-brand)` gets a swatch at runtime if the variable is defined
-- **Color palettes** — `:::colors` container for visual palette display
-- **Color strips** — `:::colors-strip` renders a continuous horizontal color bar
-- **Token table** — `:::colors` with table syntax for structured token documentation
-- **Token comparison** — `:::colors-compare` shows variants (states, scales) side by side
-- **Contrast checker** — `:::colors-contrast` computes WCAG contrast ratios with AA/AAA badges
-- **Tailwind classes** — `bg-blue-500`, `text-emerald-600`, `border-rose-400`
-- **Click to copy** — click any swatch or table cell to copy the value
-- **Keyboard** — Tab to a block, arrow keys to move, Enter to copy, Esc to close
-- **WCAG contrast** — hover tooltip shows contrast ratio against white/black
-- **Format conversion** — hover tooltip shows HEX, RGB, and HSL
-- **Dark mode** — adapts to VitePress light/dark theme
-
-### Supported color formats
-
-| Format     | Examples                                           |
-| ---------- | -------------------------------------------------- |
-| Hex        | `#f00` `#ff6600` `#ff660080`                       |
-| RGB/RGBA   | `rgb(255, 100, 0)` `rgba(255, 100, 0, 0.5)`        |
-| Modern RGB | `rgb(255 100 0 / 50%)`                             |
-| HSL/HSLA   | `hsl(30, 100%, 50%)` `hsla(30, 100%, 50%, 0.5)`    |
-| Modern HSL | `hsl(30 100% 50% / 50%)`                           |
-| OKLCH      | `oklch(70% 0.15 30)`                               |
-| OKLAB      | `oklab(70% 0.1 -0.05)`                             |
-| Named      | `red` `cornflowerblue` `rebeccapurple`             |
-| Tailwind   | `bg-blue-500` `text-emerald-600` `border-rose-400` |
-
-## Install
+## Quick start with VitePress
 
 ```bash
 npm install markdown-swatches
 ```
 
-## Setup
-
-### 1. VitePress config
-
 ```ts
 // .vitepress/config.ts
+import { defineConfig } from 'vitepress'
 import { colorPreviewPlugin, colorPreviewTransformer } from 'markdown-swatches'
 
-export default {
+export default defineConfig({
   markdown: {
     config(md) {
       md.use(colorPreviewPlugin)
     },
+    // Swatches in code blocks
     codeTransformers: [colorPreviewTransformer()],
   },
-}
+})
 ```
-
-`colorPreviewPlugin` handles inline code, `:::colors` palettes, `:::colors-strip`, `:::colors-compare`, and `:::colors-contrast`. `colorPreviewTransformer` handles fenced code blocks and `var()` markers. Both are optional — use only what you need.
-
-### 2. Theme setup
 
 ```ts
 // .vitepress/theme/index.ts
 import DefaultTheme from 'vitepress/theme'
+import { onMounted } from 'vue'
 import { setupColorPreview } from 'markdown-swatches/client'
 import 'markdown-swatches/style.css'
-import { onMounted } from 'vue'
 
 export default {
   extends: DefaultTheme,
@@ -87,166 +54,111 @@ export default {
 }
 ```
 
-![Hover tooltip with format conversion and WCAG contrast](images/tooltip.png)
+Now write `` `#3b82f6` `` on a page. `setupColorPreview()` adds tooltips and click to copy. Leave it out if you only want the swatches.
 
-The client setup enables interactive features: hover tooltips, click-to-copy, WCAG contrast cells, and CSS variable resolution. The CSS import is required for swatch styling. If you only want static swatches without interactivity, you can skip `setupColorPreview()` and just import the CSS.
+## Use it with something else
 
-## Use in Astro, Docusaurus and others
+| You use            | Import                                                  | Setup                                                                                                 |
+| ------------------ | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Astro              | `satteriColorPreview` from `markdown-swatches/satteri`  | [Astro](https://30blackbirds.github.io/markdown-swatches/other-generators#astro)                      |
+| Starlight          | `satteriColorPreview` from `markdown-swatches/satteri`  | [Starlight](https://30blackbirds.github.io/markdown-swatches/other-generators#starlight)              |
+| Docusaurus         | `remarkColorPreview` from `markdown-swatches/remark`    | [Docusaurus](https://30blackbirds.github.io/markdown-swatches/other-generators#docusaurus)            |
+| remark or MDX      | `remarkColorPreview` from `markdown-swatches/remark`    | [remark](https://30blackbirds.github.io/markdown-swatches/other-generators#anything-else-with-remark) |
+| marked 15 or later | `colorPreviewExtension` from `markdown-swatches/marked` | [marked](https://30blackbirds.github.io/markdown-swatches/marked)                                     |
+| markdown-it        | `colorPreviewPlugin` from `markdown-swatches`           | `md.use(colorPreviewPlugin)`                                                                          |
 
-There is a plugin for [remark](https://github.com/remarkjs/remark) and one for [Sätteri](https://satteri.bruits.org), the Markdown parser in Astro. Both work in `.md` and `.mdx` files:
+## What you can write
 
-```js
-import { remarkColorPreview } from 'markdown-swatches/remark'
-import { satteriColorPreview } from 'markdown-swatches/satteri'
-```
-
-See [the guide](https://30blackbirds.github.io/markdown-swatches/other-generators) for the setup in each of them.
-
-## Use with marked
-
-Apps that render markdown with [marked](https://marked.js.org) 15 or later get the same inline swatches and `:::colors` blocks:
-
-```ts
-import { Marked } from 'marked'
-import { colorPreviewExtension } from 'markdown-swatches/marked'
-import 'markdown-swatches/style.css'
-
-const marked = new Marked(colorPreviewExtension())
-```
-
-`setupColorPreview()` works here too. See [the marked page](https://30blackbirds.github.io/markdown-swatches/marked) for code blocks, HTML cleaning and theming.
-
-## Usage
-
-### Inline code
-
-Write color values in backticks and they automatically get a swatch:
+### Colors in text and code
 
 ```md
-The primary color is `#3b82f6` and the accent is `hsl(280, 67%, 60%)`.
+The primary color is `#3b82f6`, and the button uses `bg-blue-500`.
 ```
 
-### Tailwind classes
+| Format       | Examples                                                           |
+| ------------ | ------------------------------------------------------------------ |
+| Hex          | `#f00` `#ff6600` `#ff660080`                                       |
+| RGB          | `rgb(255, 100, 0)` `rgba(255, 100, 0, 0.5)` `rgb(255 100 0 / 50%)` |
+| HSL          | `hsl(30, 100%, 50%)` `hsl(30 100% 50% / 50%)`                      |
+| OKLCH, OKLAB | `oklch(70% 0.15 30)` `oklab(70% 0.1 -0.05)`                        |
+| Named        | `cornflowerblue` `rebeccapurple`                                   |
+| Tailwind     | `bg-blue-500` `text-emerald-600` `border-rose-400`                 |
 
-![Tailwind class support with tooltip](images/tailwind.png)
+Colors in CSS, SCSS, JS and TS code blocks get a swatch too. So does `var(--my-color)`, when the page defines the variable.
 
-Tailwind utility classes are detected automatically:
-
-```md
-Use `bg-blue-500` for the button and `text-gray-900` for the label.
-```
-
-### Fenced code blocks
-
-Colors in code blocks get small inline swatches. CSS `var()` references are resolved at runtime:
-
-````md
-```css
-:root {
-  --primary: #3b82f6;
-  --danger: #ef4444;
-}
-.button {
-  color: var(--vp-c-brand-1);
-}
-```
-````
-
-### Color palettes
+### Palettes and strips
 
 ```md
 :::colors
 #ef4444 #f97316 #eab308 #22c55e #3b82f6 #8b5cf6 #ec4899
 :::
-```
 
-### Color strips
-
-```md
 :::colors-strip
-#1e3a8a #1e40af #1d4ed8 #2563eb #3b82f6 #60a5fa #93c5fd #bfdbfe
+#1e3a8a #1d4ed8 #3b82f6 #93c5fd #dbeafe
 :::
 ```
 
-### Token table
+### Token tables
 
 ```md
 :::colors
-| Color | Token | CSS Variable | Purpose |
+| Color   | Token   | CSS Variable    | Purpose             |
 | ------- | ------- | --------------- | ------------------- |
 | #0059b3 | primary | --color-primary | Primary brand color |
-| #22c55e | success | --color-success | Success feedback |
+| #22c55e | success | --color-success | Success feedback    |
 :::
 ```
 
-### Token comparison
+### States side by side
 
 ```md
 :::colors-compare
-| Token | Default | Hover | Active |
+| Token   | Default | Hover   | Active  |
 | ------- | ------- | ------- | ------- |
 | primary | #2563eb | #1d4ed8 | #1e40af |
-| danger | #dc2626 | #b91c1c | #991b1b |
+| danger  | #dc2626 | #b91c1c | #991b1b |
 :::
 ```
 
-### Contrast checker
+### Contrast
 
 ```md
 :::colors-contrast
-| Foreground | Background | Usage |
+| Foreground | Background | Usage            |
 | ---------- | ---------- | ---------------- |
-| #ffffff | #2563eb | White on primary |
-| #1e293b | #ffffff | Body text |
+| #ffffff    | #2563eb    | White on primary |
+| #1e293b    | #ffffff    | Body text        |
 :::
 ```
 
-## API
+The ratio is calculated for you, and marked AA or AAA.
 
-### Server-side (markdown-it)
+## Point, click or use the keyboard
 
-```ts
-import { colorPreviewPlugin, colorPreviewTransformer } from 'markdown-swatches'
+![A tooltip over a green swatch, with the color as HEX, RGB and HSL and its contrast against white and black](https://raw.githubusercontent.com/30Blackbirds/markdown-swatches/main/images/tooltip.png)
 
-// markdown-it plugin — inline code + :::colors variants
-md.use(colorPreviewPlugin)
+Hover to see the values, and click to copy. With the keyboard, Tab goes to a block, the arrow keys move inside it, Enter copies and Esc closes the tooltip.
 
-// Shiki transformer — fenced code blocks + var() markers
-const transformer = colorPreviewTransformer()
-```
-
-### Client-side (browser)
+## Use the color parser on its own
 
 ```ts
-import { setupColorPreview } from 'markdown-swatches/client'
+import { extractColor, extractTailwindColor, findColorsInText } from 'markdown-swatches'
 
-// Enables tooltips, click-to-copy, contrast cells, CSS var resolution
-setupColorPreview()
-```
-
-### Utilities
-
-```ts
-import {
-  extractColor,
-  findColorsInText,
-  isNamedColor,
-  extractTailwindColor,
-} from 'markdown-swatches'
-
-extractColor('#ff6600') // '#ff6600'
 extractColor('rebeccapurple') // 'rebeccapurple'
 extractColor('not a color') // null
-
-findColorsInText('color: #ff6600;') // [{ value: '#ff6600', index: 7, length: 7 }]
-
-isNamedColor('coral') // true
-
 extractTailwindColor('bg-blue-500') // '#3b82f6'
-extractTailwindColor('p-4') // null
+findColorsInText('color: #ff6600;') // [{ value: '#ff6600', index: 7, length: 7 }]
 ```
 
-## Contributors
+All functions are in the [API reference](https://30blackbirds.github.io/markdown-swatches/api).
+
+## Coming from vitepress-plugin-color-preview?
+
+This is the same package with a new name. Install `markdown-swatches`, and change the name in your imports.
+
+## Contributing
+
+Ideas, bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), and have a look at [static-mermaid](https://github.com/30Blackbirds/static-mermaid) if your pages need diagrams too.
 
 <!-- ALL-CONTRIBUTORS-LIST:START -->
 <table>
@@ -256,8 +168,6 @@ extractTailwindColor('p-4') // null
 </table>
 <!-- ALL-CONTRIBUTORS-LIST:END -->
 
-Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
-
 ## License
 
-MIT
+[MIT](LICENSE)
