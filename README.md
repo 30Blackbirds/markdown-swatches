@@ -23,6 +23,7 @@ Automatic color swatches for your VitePress documentation. Detects CSS color val
 - **Contrast checker** — `:::colors-contrast` computes WCAG contrast ratios with AA/AAA badges
 - **Tailwind classes** — `bg-blue-500`, `text-emerald-600`, `border-rose-400`
 - **Click to copy** — click any swatch or table cell to copy the value
+- **Keyboard** — Tab to a block, arrow keys to move, Enter to copy, Esc to close
 - **WCAG contrast** — hover tooltip shows contrast ratio against white/black
 - **Format conversion** — hover tooltip shows HEX, RGB, and HSL
 - **Dark mode** — adapts to VitePress light/dark theme

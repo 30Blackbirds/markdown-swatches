@@ -62,7 +62,7 @@ describe.each(adapters)('%s', (_name, render) => {
 
   it('shows a token table with its own headings', () => {
     const html = render(':::colors\n| Color | Token |\n| --- | --- |\n| #0059b3 | primary |\n:::')
-    expect(html).toContain('<th>Token</th>')
+    expect(html).toContain('<th scope="col">Token</th>')
     expect(html).toContain('<td data-copy="primary">primary</td>')
   })
 

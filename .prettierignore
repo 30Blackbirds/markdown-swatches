@@ -1,0 +1,2 @@
+# Prettier does not know `:::colors` and moves the end of a block into its table
+docs/**/*.md

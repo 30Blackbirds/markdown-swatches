@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.7.0] - 2026-12-28
+
+### Added
+
+- Swatches and table cells can be used with the keyboard. Tab goes to a block, the arrow keys move inside it, Enter or space copies, and Esc closes the tooltip
+- Screen readers read a swatch as a button with its color, then the formats and contrast, and say when something is copied
+
+### Changed
+
+- The badges for contrast are darker and a little larger, so that they are easy to read themselves
+- Column headers are marked as such, and columns without a name no longer have an empty header
+
+### Fixed
+
+- The tables on the documentation page about contrast are back
+
 ## [0.6.0] - 2026-12-28
 
 ### Added

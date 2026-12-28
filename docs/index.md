@@ -46,5 +46,6 @@ Tailwind classes: `bg-blue-500` `text-emerald-600` `border-rose-400`
 - **Contrast checker** — `:::colors-contrast` computes WCAG contrast ratios between foreground and background colors. [Learn more →](/contrast)
 - **Tailwind classes** — detects Tailwind v3 color utilities automatically. [Learn more →](/tailwind)
 - **Click to copy** — click any swatch to copy the color value, or click any table cell to copy its text
+- **Keyboard and screen readers** — Tab to a block, arrow keys to move, Enter to copy, Esc to close
 - **Hover tooltips** — WCAG contrast ratios + HEX/RGB/HSL conversions
 - **Dark mode** — adapts to VitePress light/dark theme
