@@ -37,7 +37,7 @@ Badges indicate WCAG 2.1 compliance:
 See [Understanding Contrast](/understanding-contrast) for a full explanation of what these levels mean and how to choose accessible color combinations.
 
 ::: info Requirement
-This feature requires both `colorPreviewPlugin` and `setupColorPreview()` (client-side). See [Getting Started](/getting-started) for setup.
+This feature requires `colorPreviewPlugin`. See [Getting Started](/getting-started) for setup.
 :::
 
 ## Examples

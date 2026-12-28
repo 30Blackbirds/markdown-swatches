@@ -197,4 +197,96 @@ describe.each(names)('client in %s', (name) => {
     await page.locator('.color-swatch.copied').waitFor()
     expect(await page.title()).toBe('#3b82f6')
   })
+
+  describe('with the keyboard', () => {
+    const TABLE =
+      ':::colors\n| Color | Token |\n| --- | --- |\n| #112233 | a |\n| #445566 | b |\n:::'
+    const focused = () =>
+      page.evaluate(() => {
+        const { color, copy } = (document.activeElement as HTMLElement).dataset
+        return color ?? copy ?? document.activeElement!.tagName
+      })
+    const press = async (...keys: string[]) => {
+      for (const key of keys) await page.keyboard.press(key)
+    }
+    // Safari only goes to all elements with Option
+    const tab = name === 'webkit' ? 'Alt+Tab' : 'Tab'
+
+    it('shows a color, hides it with Esc, and copies it', async () => {
+      await open(md.render('`#3b82f6`'))
+      await page.evaluate(() => {
+        Object.defineProperty(navigator, 'clipboard', { value: undefined })
+      })
+      await press(tab)
+      expect(await focused()).toBe('#3b82f6')
+      await tooltip().waitFor()
+      const button = page.getByRole('button', { name: '#3b82f6' })
+      expect(
+        await button.evaluate(
+          (el) => document.getElementById(el.getAttribute('aria-describedby')!)!.textContent,
+        ),
+      ).toContain('rgb(59, 130, 246)')
+      await press('Escape')
+      expect(await tooltip().count()).toBe(0)
+      expect(await button.getAttribute('aria-describedby')).toBeNull()
+
+      await press('Enter')
+      await page.getByRole('status').getByText('Copied #3b82f6').waitFor()
+      expect(await focused()).toBe('#3b82f6')
+    })
+
+    it('has one stop for a table, and arrows inside it', async () => {
+      await open(`${md.render(TABLE)}<button>After</button>`)
+      await press(tab)
+      expect(await focused()).toBe('#112233')
+      await press('ArrowRight')
+      expect(await focused()).toBe('a')
+      expect(await tooltip().count()).toBe(0)
+      await press('ArrowDown')
+      expect(await focused()).toBe('b')
+      await press('ArrowDown')
+      expect(await focused()).toBe('b')
+      await press('ArrowLeft')
+      expect(await focused()).toBe('#445566')
+      await press(tab)
+      expect(await focused()).toBe('BUTTON')
+      await press(`Shift+${tab}`)
+      expect(await focused()).toBe('#445566')
+    })
+
+    it('keeps the cells of a table as cells', async () => {
+      await open(md.render(TABLE))
+      expect(await page.getByRole('cell').count()).toBe(4)
+      expect(await page.getByRole('columnheader').allTextContents()).toEqual(['Color', 'Token'])
+    })
+
+    it('has no button inside a link', async () => {
+      await open(md.render('[`#3b82f6`](https://example.com)'))
+      expect(await page.getByRole('button').count()).toBe(0)
+    })
+
+    it('reaches swatches that are added later', async () => {
+      await open('<div id="page"></div>')
+      await page.evaluate((html) => {
+        document.querySelector('#page')!.innerHTML = html
+      }, md.render(':::colors\n#111111 #222222 #333333\n:::'))
+      await expect.poll(() => page.getByRole('button').count()).toBe(3)
+      expect(await page.locator('[tabindex="0"]').count()).toBe(1)
+    })
+  })
+
+  it('has badges that are easy to read', async () => {
+    await open(
+      contrast('| #000 | #fff | |', '| #666 | #fff | |', '| #888 | #fff | |', '| #ddd | #fff | |'),
+    )
+    const badges = await page.locator('.cpt-wcag').evaluateAll((all) =>
+      all.map((el) => {
+        const { color, backgroundColor } = getComputedStyle(el)
+        return `| ${color} | ${backgroundColor} | |`
+      }),
+    )
+    expect(badges).toHaveLength(4)
+    await open(contrast(...badges))
+    for (const ratio of await ratios()) expect(parseFloat(ratio)).toBeGreaterThanOrEqual(4.5)
+  })
 })

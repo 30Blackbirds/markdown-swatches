@@ -114,14 +114,14 @@ function renderTokenTable(lines: string[]): string {
   let html = `<div class="color-token-table"><table>`
 
   // Header
-  html += `<thead><tr><th>Color</th>`
+  html += `<thead><tr><th scope="col">Color</th>`
   if (headerCells) {
     for (const h of headerCells.slice(1)) {
-      html += `<th>${escapeHtml(h)}</th>`
+      html += `<th scope="col">${escapeHtml(h)}</th>`
     }
   } else if (dataRows.length > 0) {
     for (let i = 1; i < dataRows[0].length; i++) {
-      html += `<th></th>`
+      html += `<td></td>`
     }
   }
   html += `</tr></thead>`
@@ -182,7 +182,7 @@ function renderCompareTable(lines: string[]): string {
   if (headerCells) {
     html += `<thead><tr>`
     for (const h of headerCells) {
-      html += `<th>${escapeHtml(h)}</th>`
+      html += `<th scope="col">${escapeHtml(h)}</th>`
     }
     html += `</tr></thead>`
   }
@@ -217,9 +217,9 @@ function renderContrastTable(lines: string[]): string {
   let html = `<div class="color-token-table color-contrast-table"><table>`
 
   // Header
-  html += `<thead><tr><th>Pair</th><th>Contrast</th>`
+  html += `<thead><tr><th scope="col">Pair</th><th scope="col">Contrast</th>`
   for (const h of extraHeaders) {
-    html += `<th>${escapeHtml(h)}</th>`
+    html += `<th scope="col">${escapeHtml(h)}</th>`
   }
   html += `</tr></thead>`
 

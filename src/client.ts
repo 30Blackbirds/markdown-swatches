@@ -1,5 +1,6 @@
 import { BLACK, WHITE, blend, contrastRatio, renderContrast, wcagBadge } from './contrast'
 import type { RGB, RGBA } from './contrast'
+import { initFocus, onItemKeydown, rememberStop } from './keyboard'
 
 interface HSL {
   h: number
@@ -151,11 +152,22 @@ async function copy(text: string, element: Element): Promise<void> {
     // No clipboard on plain http, or no permission
     if (!copyWithSelection(text)) return
   }
+  announce(`Copied ${text}`)
   element.classList.add('copied')
   setTimeout(() => element.classList.remove('copied'), 1200)
 }
 
+/** Say something in a screen reader */
+function announce(message: string): void {
+  const status = document.querySelector('.color-preview-status')
+  if (!status) return
+  status.textContent = ''
+  // The same text twice is only read twice when it was gone in between
+  setTimeout(() => (status.textContent = message), 50)
+}
+
 function copyWithSelection(text: string): boolean {
+  const focused = document.activeElement as HTMLElement | null
   const field = document.createElement('textarea')
   field.value = text
   field.style.position = 'fixed'
@@ -164,6 +176,7 @@ function copyWithSelection(text: string): boolean {
   field.select()
   const copied = document.execCommand('copy')
   field.remove()
+  focused?.focus()
   return copied
 }
 
@@ -177,6 +190,7 @@ function copyWithSelection(text: string): boolean {
  * - Hover tooltip with color format conversions and WCAG contrast info
  * - Click to copy color value to clipboard
  * - Click to copy token table cell text
+ * - The same with the keyboard: Tab, arrow keys, Enter and Esc
  * - WCAG contrast in :::colors-contrast tables for colors such as var(--brand)
  * - Runtime CSS variable resolution for var(--*) in code blocks
  */
@@ -186,8 +200,14 @@ export function setupColorPreview(): void {
 
   const tooltip = document.createElement('div')
   tooltip.className = 'color-preview-tooltip'
+  tooltip.id = 'color-preview-tooltip'
   tooltip.setAttribute('role', 'tooltip')
   document.body.appendChild(tooltip)
+
+  const status = document.createElement('div')
+  status.className = 'color-preview-status'
+  status.setAttribute('role', 'status')
+  document.body.appendChild(status)
 
   let activeTarget: Element | null = null
   let pinned = false
@@ -217,11 +237,16 @@ export function setupColorPreview(): void {
       `</div>`
     tooltip.querySelector<HTMLElement>('.cpt-preview')?.style.setProperty('--swatch', raw)
 
+    document
+      .querySelector(`[aria-describedby="${tooltip.id}"]`)
+      ?.removeAttribute('aria-describedby')
+    swatch.setAttribute('aria-describedby', tooltip.id)
     tooltip.classList.add('visible')
     requestAnimationFrame(() => positionTooltip(tooltip, swatch))
   }
 
   function hideTooltip(): void {
+    activeTarget?.removeAttribute('aria-describedby')
     activeTarget = null
     pinned = false
     tooltip.classList.remove('visible')
@@ -248,6 +273,27 @@ export function setupColorPreview(): void {
     if (related && swatch.contains(related)) return
 
     hideTooltip()
+  })
+
+  // Keyboard — the same as hover and click
+  document.addEventListener('focusin', (e) => {
+    const target = e.target as HTMLElement
+    rememberStop(target)
+    if (!target.matches('[data-color]:focus-visible')) return
+
+    pinned = false
+    activeTarget = target
+    showTooltip(target)
+  })
+
+  document.addEventListener('focusout', (e) => {
+    // Nothing gets the focus when the whole window loses it
+    if (e.target === activeTarget && e.relatedTarget) hideTooltip()
+  })
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && activeTarget) hideTooltip()
+    else onItemKeydown(e)
   })
 
   // Click — toggle pinned tooltip + copy to clipboard
@@ -295,12 +341,14 @@ export function setupColorPreview(): void {
   // Initialize runtime features
   initContrastCells()
   initCssVarSwatches()
+  initFocus()
 
   // MutationObserver for SPA navigation — re-init on DOM changes. It watches the body,
   // since VitePress replaces the page element when it changes layout.
   const observer = new MutationObserver(() => {
     initContrastCells()
     initCssVarSwatches()
+    initFocus()
   })
   observer.observe(document.body, { childList: true, subtree: true })
 }

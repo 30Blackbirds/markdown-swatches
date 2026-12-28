@@ -115,7 +115,7 @@
   font-size: 14px;
 }
 
-.color-token-table thead th {
+.color-token-table thead :is(th, td) {
   text-align: left;
   padding: 8px 12px;
   font-weight: 600;
@@ -331,15 +331,18 @@
   font-size: 12px;
   line-height: 1.5;
   opacity: 0;
+  visibility: hidden;
   transform: translateY(4px);
   transition:
     opacity 0.15s ease,
+    visibility 0.15s ease,
     transform 0.15s ease;
   max-width: 260px;
 }
 
 .color-preview-tooltip.visible {
   opacity: 1;
+  visibility: visible;
   transform: translateY(0);
 }
 
@@ -390,7 +393,7 @@
 
 .cpt-wcag {
   display: inline-block;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   padding: 1px 4px;
   border-radius: 3px;
@@ -398,23 +401,59 @@
 }
 
 .cpt-wcag--aaa {
-  background: #16a34a;
+  background: #15803d;
   color: #fff;
 }
 
 .cpt-wcag--aa {
-  background: #16a34a;
+  background: #15803d;
   color: #fff;
 }
 
 .cpt-wcag--aa18 {
-  background: #d97706;
+  background: #b45309;
   color: #fff;
 }
 
 .cpt-wcag--fail {
   background: #dc2626;
   color: #fff;
+}
+
+/* ── Keyboard and screen reader ────────────────────────────────── */
+
+[data-color]:focus-visible,
+[data-copy]:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1, #2563eb);
+  outline-offset: 2px;
+}
+
+[data-copy]:focus-visible {
+  outline-offset: -2px;
+}
+
+/* On top of the color itself, so two lines: one of them can be seen on any color */
+.strip-color:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 2px #000;
+}
+
+.color-preview-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-color],
+  [data-copy],
+  .color-preview-tooltip {
+    transition: none;
+  }
 }
 
 /* ── Dark mode (VitePress) ─────────────────────────────────────── */

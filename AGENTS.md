@@ -17,6 +17,7 @@ src/
 ├── plugin.ts        # markdown-it adapter
 ├── marked.ts        # marked adapter
 ├── transformer.ts   # Shiki transformer (fenced code block swatches)
+├── keyboard.ts      # Browser-side: tab order, arrow keys and names of swatches
 ├── client.ts        # Browser-side: hover tooltips, contrast of var() colors, format conversion, click-to-copy
 ├── style.css        # All styles including dark mode support
 └── index.ts         # Public API exports (server-side only)

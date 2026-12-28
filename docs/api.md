@@ -121,6 +121,8 @@ onMounted(() => setupColorPreview())
 | ---------------- | --------------------- | -------------------------------------------------------- |
 | Hover tooltip    | Mouse over any swatch | Shows HEX, RGB, HSL conversions and WCAG contrast ratios |
 | Click to copy    | Click any swatch      | Copies the color value to clipboard with visual feedback |
+| Keyboard         | Tab, arrow keys       | Tab goes to a block, and the arrow keys move inside it   |
+| Copy and close   | Enter, space, Esc     | Copies like a click, and closes the tooltip              |
 | Cell copy        | Click any table cell  | Copies cell text on `[data-copy]` elements               |
 | WCAG badges      | Included in tooltip   | AA/AAA compliance badges against white and black         |
 | Contrast cells   | `:::colors-contrast`  | WCAG ratio and badge for colors such as `var(--brand)`   |
