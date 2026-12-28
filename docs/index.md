@@ -1,9 +1,9 @@
 ---
 layout: home
 hero:
-  name: Color Preview Plugin
-  text: for VitePress
-  tagline: Automatic color swatches for your documentation
+  name: markdown-swatches
+  text: Colors you can see
+  tagline: Color swatches in Markdown, for VitePress, Astro, Docusaurus and marked
   actions:
     - text: Get Started
       link: /getting-started
@@ -11,7 +11,7 @@ hero:
       link: https://github.com/30Blackbirds/vitepress-plugin-color-preview
       theme: alt
     - text: npm
-      link: https://www.npmjs.com/package/vitepress-plugin-color-preview
+      link: https://www.npmjs.com/package/markdown-swatches
       theme: alt
 ---
 

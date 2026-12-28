@@ -2,12 +2,18 @@ import { defineConfig } from 'vitepress'
 import { colorPreviewPlugin, colorPreviewTransformer } from '../../src/index'
 
 export default defineConfig({
-  title: 'Color Preview Plugin',
-  description: 'Automatic color swatches for your VitePress documentation',
+  title: 'markdown-swatches',
+  description: 'Color swatches in Markdown, for VitePress, Astro, Docusaurus and marked',
   base: '/vitepress-plugin-color-preview/',
   head: [
-    ['meta', { property: 'og:title', content: 'Color Preview Plugin' }],
-    ['meta', { property: 'og:description', content: 'Automatic color swatches for your VitePress documentation' }],
+    ['meta', { property: 'og:title', content: 'markdown-swatches' }],
+    [
+      'meta',
+      {
+        property: 'og:description',
+        content: 'Color swatches in Markdown, for VitePress, Astro, Docusaurus and marked',
+      },
+    ],
     ['meta', { name: 'twitter:card', content: 'summary' }],
   ],
   themeConfig: {
@@ -46,9 +52,7 @@ export default defineConfig({
       },
       {
         text: 'Reference',
-        items: [
-          { text: 'API', link: '/api' },
-        ],
+        items: [{ text: 'API', link: '/api' }],
       },
     ],
     socialLinks: [

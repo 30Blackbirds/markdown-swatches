@@ -21,7 +21,7 @@ interface Context {
  */
 export function satteriColorPreview() {
   return {
-    name: 'vitepress-plugin-color-preview',
+    name: 'markdown-swatches',
     options: { position: true },
     before(root: Node, context: Context): void {
       const visit = (parent: Node): void => {

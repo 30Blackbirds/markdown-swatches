@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Plugin that renders color swatches next to CSS color values and Tailwind classes in markdown, for VitePress (markdown-it), marked, and generators with remark or Sätteri (Astro, Docusaurus). Published on npm as `vitepress-plugin-color-preview`.
+Plugin that renders color swatches next to CSS color values and Tailwind classes in markdown, for VitePress (markdown-it), marked, and generators with remark or Sätteri (Astro, Docusaurus). Published on npm as `markdown-swatches`.
 
 ## Architecture
 

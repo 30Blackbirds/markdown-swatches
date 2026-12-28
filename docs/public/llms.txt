@@ -1,8 +1,8 @@
-# vitepress-plugin-color-preview
+# markdown-swatches
 
 > Automatic color swatches for VitePress documentation. Detects CSS color values and Tailwind classes in markdown and renders inline previews with hover tooltips and click-to-copy.
 
-- npm: https://www.npmjs.com/package/vitepress-plugin-color-preview
+- npm: https://www.npmjs.com/package/markdown-swatches
 - GitHub: https://github.com/30Blackbirds/vitepress-plugin-color-preview
 
 ## Docs

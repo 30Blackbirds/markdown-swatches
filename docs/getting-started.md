@@ -5,14 +5,14 @@
 Install the plugin via npm:
 
 ```bash
-npm install vitepress-plugin-color-preview
+npm install markdown-swatches
 ```
 
 Or with your preferred package manager:
 
 ```bash
-pnpm add vitepress-plugin-color-preview
-yarn add vitepress-plugin-color-preview
+pnpm add markdown-swatches
+yarn add markdown-swatches
 ```
 
 ## Configuration
@@ -25,7 +25,7 @@ Add the markdown-it plugin and Shiki transformer to your VitePress config:
 
 ```ts
 // .vitepress/config.ts
-import { colorPreviewPlugin, colorPreviewTransformer } from 'vitepress-plugin-color-preview'
+import { colorPreviewPlugin, colorPreviewTransformer } from 'markdown-swatches'
 
 export default {
   markdown: {
@@ -51,8 +51,8 @@ Import the CSS and set up the client-side interactivity in your theme:
 ```ts
 // .vitepress/theme/index.ts
 import DefaultTheme from 'vitepress/theme'
-import { setupColorPreview } from 'vitepress-plugin-color-preview/client' // [!code highlight]
-import 'vitepress-plugin-color-preview/style.css' // [!code highlight]
+import { setupColorPreview } from 'markdown-swatches/client' // [!code highlight]
+import 'markdown-swatches/style.css' // [!code highlight]
 import { onMounted } from 'vue'
 
 export default {
@@ -76,7 +76,7 @@ If you want everything enabled with minimal code:
 
 ```ts
 // .vitepress/config.ts
-import { colorPreviewPlugin, colorPreviewTransformer } from 'vitepress-plugin-color-preview'
+import { colorPreviewPlugin, colorPreviewTransformer } from 'markdown-swatches'
 
 export default {
   markdown: {
@@ -91,8 +91,8 @@ export default {
 ```ts
 // .vitepress/theme/index.ts
 import DefaultTheme from 'vitepress/theme'
-import { setupColorPreview } from 'vitepress-plugin-color-preview/client'
-import 'vitepress-plugin-color-preview/style.css'
+import { setupColorPreview } from 'markdown-swatches/client'
+import 'markdown-swatches/style.css'
 import { onMounted } from 'vue'
 
 export default {

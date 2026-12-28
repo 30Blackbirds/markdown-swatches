@@ -3,7 +3,7 @@
 The same swatches and `:::colors` blocks work in site generators that read Markdown with [remark](https://github.com/remarkjs/remark) or [Sätteri](https://satteri.bruits.org), in `.md` and in `.mdx` files.
 
 ```sh
-npm install vitepress-plugin-color-preview
+npm install markdown-swatches
 ```
 
 Every generator needs three things: a plugin for Markdown, the style sheet, and one call to `setupColorPreview()` if you want tooltips and click to copy.
@@ -14,8 +14,8 @@ Every generator needs three things: a plugin for Markdown, the style sheet, and 
 // astro.config.mjs
 import { satteri } from '@astrojs/markdown-satteri'
 import { defineConfig } from 'astro/config'
-import { colorPreviewTransformer } from 'vitepress-plugin-color-preview'
-import { satteriColorPreview } from 'vitepress-plugin-color-preview/satteri'
+import { colorPreviewTransformer } from 'markdown-swatches'
+import { satteriColorPreview } from 'markdown-swatches/satteri'
 
 export default defineConfig({
   markdown: {
@@ -30,13 +30,13 @@ Then, in the layout of your pages:
 
 ```astro
 ---
-import 'vitepress-plugin-color-preview/style.css'
+import 'markdown-swatches/style.css'
 ---
 
 <slot />
 
 <script>
-  import { setupColorPreview } from 'vitepress-plugin-color-preview/client'
+  import { setupColorPreview } from 'markdown-swatches/client'
   setupColorPreview()
 </script>
 ```
@@ -45,7 +45,7 @@ If your site uses remark, the processor is this one:
 
 ```js
 import { unified } from '@astrojs/markdown-remark'
-import { remarkColorPreview } from 'vitepress-plugin-color-preview/remark'
+import { remarkColorPreview } from 'markdown-swatches/remark'
 
 const processor = unified({ remarkPlugins: [remarkColorPreview] })
 ```
@@ -57,7 +57,7 @@ The Markdown plugin is the same. The style sheet goes in `customCss`:
 ```js
 starlight({
   title: 'My docs',
-  customCss: ['vitepress-plugin-color-preview/style.css'],
+  customCss: ['markdown-swatches/style.css'],
 })
 ```
 
@@ -65,7 +65,7 @@ starlight({
 
 ```js
 // docusaurus.config.js
-import { remarkColorPreview } from 'vitepress-plugin-color-preview/remark'
+import { remarkColorPreview } from 'markdown-swatches/remark'
 
 export default {
   clientModules: ['./src/colors.js'],
@@ -83,7 +83,7 @@ export default {
 
 ```js
 // src/colors.js
-import { setupColorPreview } from 'vitepress-plugin-color-preview/client'
+import { setupColorPreview } from 'markdown-swatches/client'
 
 export function onRouteDidUpdate() {
   setupColorPreview()
@@ -92,7 +92,7 @@ export function onRouteDidUpdate() {
 
 ```css
 /* src/css/custom.css */
-@import 'vitepress-plugin-color-preview/style.css';
+@import 'markdown-swatches/style.css';
 ```
 
 Docusaurus has a component of its own for code, and it would show an inline color as a whole code block. `jsx: true` keeps the color away from it. Docusaurus highlights code blocks with Prism, so there are no swatches in those.
@@ -105,7 +105,7 @@ import remarkGfm from 'remark-gfm'
 import remarkParse from 'remark-parse'
 import remarkRehype from 'remark-rehype'
 import { unified } from 'unified'
-import { remarkColorPreview } from 'vitepress-plugin-color-preview/remark'
+import { remarkColorPreview } from 'markdown-swatches/remark'
 
 const html = await unified()
   .use(remarkParse)
